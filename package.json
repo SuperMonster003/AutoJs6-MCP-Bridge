@@ -1,0 +1,52 @@
+{
+  "name": "autojs6-mcp-bridge",
+  "version": "0.1.0",
+  "description": "stdio to Streamable HTTP bridge for the AutoJs6 MCP Server plugin: lets stdio-only MCP clients such as Claude Desktop reach the phone",
+  "keywords": [
+    "autojs6",
+    "mcp",
+    "model-context-protocol",
+    "android",
+    "stdio",
+    "bridge"
+  ],
+  "homepage": "https://github.com/SuperMonster003/AutoJs6-MCP-Bridge#readme",
+  "bugs": {
+    "url": "https://github.com/SuperMonster003/AutoJs6-MCP-Bridge/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SuperMonster003/AutoJs6-MCP-Bridge.git"
+  },
+  "license": "MPL-2.0",
+  "author": "SuperMonster003",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "autojs6-mcp-bridge": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README-zh-Hans.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build",
+    "pack:check": "npm pack --dry-run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "typescript": "^5.6.0"
+  }
+}
