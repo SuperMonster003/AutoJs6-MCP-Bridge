@@ -104,6 +104,17 @@ replace `--serial <serial>` with `--url http://<phone-address>:9637/mcp`.
   repeats `initialize` up to 4 times (500 ms apart) before reporting the
   failure. Later requests are never repeated, because they may have
   already acted on the phone.
+- The phone's session ends whenever its listener restarts (the drawer
+  switch, a port or network change, a plugin update), and the phone then
+  answers `404 Session not found` for the old session id. The bridge opens a
+  new session on the client's behalf: it repeats the client's `initialize`
+  and `notifications/initialized`, keeps that exchange to itself, and sends
+  the refused message again (the phone had not acted on it). The new session
+  carries the same client name, so the pairing on the phone still applies,
+  and the client is sent `notifications/tools/list_changed` (and the prompts
+  / resources variants the phone declares) because the phone may have been
+  updated. A request that was still running when the listener stopped is
+  lost with it; the client's own timeout applies.
 - When a message cannot be delivered, the client receives a JSON-RPC error
   (code -32000) with one readable sentence instead of a hanging request:
 
@@ -114,6 +125,8 @@ replace `--serial <serial>` with `--url http://<phone-address>:9637/mcp`.
 | Phone unreachable over Wi-Fi | `Cannot reach <url> (EHOSTUNREACH): the phone is not reachable on this network ...` |
 | Host header not on the allow list | `421 Misdirected Request from <url>: the Host header is not accepted ...` |
 | Listener restarted | `The connection to <url> was reset: the listener restarted ...` |
+| Session ended and no new one could be opened | `The phone's MCP session ended (its listener restarted or was switched off) and the bridge could not open a new one: ...` |
+| Wrong path | `404 Not Found from <url>: the endpoint path is wrong (the plugin serves /mcp) ...` |
 | adb problems at startup | `adb forward tcp:9637 failed (exit 1): ... Several devices are connected: pass --serial ...` (exit code 3) |
 
 Exit codes: 0 on a normal close, 1 on an unexpected error, 2 for invalid
@@ -150,7 +163,8 @@ npm run pack:check
 Tests cover option parsing, the adb forward lifecycle with a fake runner,
 the error mapping, and the message flow against a local fake phone (protocol
 passthrough and rewrite, session id and protocol headers, 401 and connection
-refused mapping, session termination on close).
+refused mapping, session termination on close, a new session after the phone
+forgot the old one, and a failed reopen).
 
 ## License
 

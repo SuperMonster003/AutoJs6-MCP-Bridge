@@ -7,9 +7,16 @@ import { Bridge } from '../dist/index.js';
 
 const TOKEN = 'c'.repeat(48);
 
-/** A tiny Streamable HTTP MCP server: JSON responses, 202 for notifications, 405 for GET and DELETE. */
-async function fakePhone({ status = 200, protocol = 'echo', resetFirst = 0 } = {}) {
+/**
+ * A tiny Streamable HTTP MCP server: JSON responses, 202 for notifications, 405 for GET and DELETE.
+ * Each initialize opens session-N; `restart()` forgets all sessions like a restarted listener, which
+ * then answers 404 "Session not found" for them; `failInitialize(status)` refuses new sessions.
+ */
+async function fakePhone({ status = 200, protocol = 'echo', resetFirst = 0, listChanged = false } = {}) {
     const requests = [];
+    const sessions = new Set();
+    let sessionCount = 0;
+    let initializeStatus = 200;
     let resets = 0;
     const server = createServer((req, res) => {
         if (resets < resetFirst) {
@@ -32,19 +39,35 @@ async function fakePhone({ status = 200, protocol = 'echo', resetFirst = 0 } = {
                 return;
             }
             const message = JSON.parse(body);
+            const session = req.headers['mcp-session-id'];
+            if (message.method === 'initialize') {
+                if (initializeStatus !== 200) {
+                    res.writeHead(initializeStatus, { 'Content-Type': 'text/plain' }).end('Service Unavailable');
+                    return;
+                }
+            } else if (session !== undefined && !sessions.has(session)) {
+                res.writeHead(404, { 'Content-Type': 'application/json' }).end(
+                    JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32001, message: 'Session not found' } })
+                );
+                return;
+            }
             if (message.id === undefined) {
                 res.writeHead(202).end();
                 return;
             }
-            const headers = { 'Content-Type': 'application/json', 'Mcp-Session-Id': 'session-1' };
+            const headers = { 'Content-Type': 'application/json' };
             let result;
             if (message.method === 'initialize') {
+                sessionCount += 1;
+                headers['Mcp-Session-Id'] = `session-${sessionCount}`;
+                sessions.add(headers['Mcp-Session-Id']);
                 result = {
                     protocolVersion: protocol === 'echo' ? message.params.protocolVersion : protocol,
-                    capabilities: { tools: {} },
+                    capabilities: listChanged ? { tools: { listChanged: true }, prompts: { listChanged: true }, resources: {} } : { tools: {} },
                     serverInfo: { name: 'fake-phone', version: '0' }
                 };
             } else {
+                if (session !== undefined) headers['Mcp-Session-Id'] = session;
                 result = { content: [{ type: 'text', text: `${message.method} ok` }] };
             }
             res.writeHead(200, headers).end(JSON.stringify({ jsonrpc: '2.0', id: message.id, result }));
@@ -53,7 +76,15 @@ async function fakePhone({ status = 200, protocol = 'echo', resetFirst = 0 } = {
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
     const url = new URL(`http://127.0.0.1:${server.address().port}/mcp`);
-    return { url, requests, close: () => new Promise(resolve => server.close(resolve)) };
+    return {
+        url,
+        requests,
+        restart: () => sessions.clear(),
+        failInitialize: code => {
+            initializeStatus = code;
+        },
+        close: () => new Promise(resolve => server.close(resolve))
+    };
 }
 
 function harness(url, extra = {}) {
@@ -78,7 +109,7 @@ function harness(url, extra = {}) {
     });
     const next = () => (pending.length ? Promise.resolve(pending.shift()) : new Promise(resolve => waiting.push(resolve)));
     const send = message => input.write(`${JSON.stringify(message)}\n`);
-    return { bridge, input, send, next, logs };
+    return { bridge, input, send, next, logs, pending };
 }
 
 const initialize = (id, protocolVersion = '2025-06-18') => ({
@@ -193,6 +224,88 @@ test('a request other than initialize is not retried after a reset', { timeout: 
     const reply = await next();
     assert.equal(reply.error.code, -32000);
     assert.match(reply.error.message, /reset/);
+    input.end();
+    await bridge.done;
+    await phone.close();
+});
+
+test('a session that ended on the phone is opened again with the client initialize, once for concurrent requests', { timeout: 15000 }, async () => {
+    const phone = await fakePhone({ listChanged: true });
+    const { bridge, send, next, logs, pending, input } = harness(phone.url);
+    await bridge.start();
+    send(initialize(1, '2025-11-25'));
+    await next();
+    send({ jsonrpc: '2.0', method: 'notifications/initialized' });
+    send({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+    assert.equal((await next()).id, 2);
+    assert.equal(bridge.sessionId, 'session-1');
+
+    phone.restart();
+    send({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'device_info', arguments: {} } });
+    send({ jsonrpc: '2.0', id: 4, method: 'tools/list' });
+    const received = [await next(), await next(), await next(), await next()];
+    const notifications = received.filter(m => m.id === undefined).map(m => m.method).sort();
+    assert.deepEqual(notifications, ['notifications/prompts/list_changed', 'notifications/tools/list_changed']);
+    const replies = received.filter(m => m.id !== undefined).sort((a, b) => a.id - b.id);
+    assert.deepEqual(
+        replies.map(m => [m.id, m.result?.content[0].text]),
+        [
+            [3, 'tools/call ok'],
+            [4, 'tools/list ok']
+        ]
+    );
+    assert.equal(bridge.sessionId, 'session-2');
+    assert.equal(bridge.protocolVersion, '2025-11-25');
+
+    const posts = phone.requests.filter(r => r.method === 'POST');
+    const reopen = posts.filter(r => r.body.method === 'initialize' && r.body.id !== 1);
+    assert.equal(reopen.length, 1, 'one new session for both requests');
+    assert.match(String(reopen[0].body.id), /^autojs6-bridge-reopen-/);
+    assert.equal(reopen[0].body.params.protocolVersion, '2025-11-25');
+    assert.equal(reopen[0].body.params.clientInfo.name, 'bridge-test');
+    assert.equal(reopen[0].headers['mcp-session-id'], undefined);
+    const initialized = posts.filter(r => r.body.method === 'notifications/initialized');
+    assert.deepEqual(
+        initialized.map(r => r.headers['mcp-session-id']),
+        ['session-1', 'session-2']
+    );
+    const call = posts.filter(r => r.body.id === 3);
+    assert.deepEqual(
+        call.map(r => r.headers['mcp-session-id']),
+        ['session-1', 'session-2']
+    );
+    assert.equal(call[1].headers['mcp-protocol-version'], '2025-11-25');
+    assert.ok(logs.some(line => /no longer knew session session-1 .*opened session session-2/.test(line)), logs.join('\n'));
+    assert.ok(!logs.some(line => /endpoint path/.test(line)), logs.join('\n'));
+
+    input.end();
+    await bridge.done;
+    assert.equal(pending.length, 0, 'the repeated initialize is not forwarded to the client');
+    assert.ok(phone.requests.some(r => r.method === 'DELETE' && r.headers['mcp-session-id'] === 'session-2'));
+    await phone.close();
+});
+
+test('a session that cannot be opened again is reported as such, and the next request tries again', { timeout: 15000 }, async () => {
+    const phone = await fakePhone();
+    const { bridge, send, next, input } = harness(phone.url);
+    await bridge.start();
+    send(initialize(1));
+    await next();
+    phone.restart();
+    phone.failInitialize(503);
+    send({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+    const failed = await next();
+    assert.equal(failed.id, 2);
+    assert.equal(failed.error.code, -32000);
+    assert.match(failed.error.message, /MCP session ended .*could not open a new one: 503 Service Unavailable/);
+    assert.equal(bridge.sessionId, 'session-1');
+
+    phone.failInitialize(200);
+    send({ jsonrpc: '2.0', id: 3, method: 'tools/list' });
+    const reply = await next();
+    assert.equal(reply.id, 3);
+    assert.equal(reply.result.content[0].text, 'tools/list ok');
+    assert.equal(bridge.sessionId, 'session-2');
     input.end();
     await bridge.done;
     await phone.close();

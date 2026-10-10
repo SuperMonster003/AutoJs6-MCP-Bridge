@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { StreamableHTTPError } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { UnauthorizedError } from '@modelcontextprotocol/sdk/client/auth.js';
-import { describeError } from '../dist/index.js';
+import { SessionReopenError, describeError } from '../dist/index.js';
 
 const url = new URL('http://127.0.0.1:9637/mcp');
 
@@ -10,7 +10,11 @@ test('HTTP status codes map to actionable sentences', () => {
     assert.match(describeError(new StreamableHTTPError(401, 'Error POSTing to endpoint: Unauthorized'), url), /401 Unauthorized .*AUTOJS6_MCP_TOKEN/);
     assert.match(describeError(new UnauthorizedError(), url), /401 Unauthorized/);
     assert.match(describeError(new StreamableHTTPError(403, 'x'), url), /allow list/);
-    assert.match(describeError(new StreamableHTTPError(404, 'x'), url), /\/mcp/);
+    assert.match(describeError(new StreamableHTTPError(404, 'x'), url), /\/mcp.*listener restarted/);
+    assert.match(
+        describeError(new StreamableHTTPError(404, 'Error POSTing to endpoint: {"jsonrpc":"2.0","id":null,"error":{"code":-32001,"message":"Session not found"}}'), url),
+        /404 Session not found .*no longer knows this MCP session/
+    );
     assert.match(describeError(new StreamableHTTPError(421, 'x'), url), /Host header/);
     assert.match(describeError(new StreamableHTTPError(429, 'x'), url), /rate limiting/);
     assert.match(describeError(new StreamableHTTPError(503, 'x'), url), /drawer switch/);
@@ -32,4 +36,10 @@ test('network failures are recognised through the fetch cause chain', () => {
 test('unknown errors keep their message and the endpoint', () => {
     assert.equal(describeError(new Error('odd'), url), 'Request to http://127.0.0.1:9637/mcp failed: odd');
     assert.equal(describeError('string failure', url), 'Request to http://127.0.0.1:9637/mcp failed: string failure');
+});
+
+test('a failed reopen names the ended session and the reason', () => {
+    const refused = new TypeError('fetch failed', { cause: { code: 'ECONNREFUSED' } });
+    const message = describeError(new SessionReopenError(refused), url);
+    assert.match(message, /^The phone's MCP session ended .*could not open a new one: Cannot connect .*connection refused/);
 });

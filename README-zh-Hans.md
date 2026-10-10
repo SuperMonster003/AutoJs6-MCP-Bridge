@@ -94,6 +94,13 @@ claude mcp add autojs6 -e AUTOJS6_MCP_TOKEN=<token> -- autojs6-mcp-bridge --seri
 - 刚建立的转发在手机监听器就绪前, 首个连接可能被拒绝或重置; 桥接程序会把
   `initialize` 最多重发 4 次 (间隔 500 ms) 再报告失败. 之后的请求不会重发,
   因为它们可能已经在手机上产生效果.
+- 手机监听器每次重启 (抽屉开关, 端口或网络变化, 插件更新) 都会结束会话,
+  之后手机对旧会话 id 回 `404 Session not found`. 桥接程序会代客户端开启新
+  会话: 重放客户端的 `initialize` 与 `notifications/initialized`, 这一交换不
+  转发给客户端, 然后重发被拒的消息 (手机并未执行它). 新会话使用同一客户端
+  名, 手机上的配对仍然有效; 由于手机可能已更新, 桥接程序还会向客户端发送
+  `notifications/tools/list_changed` (以及手机声明的 prompts / resources 对
+  应通知). 监听器停止时仍在执行的请求会随之丢失, 以客户端自己的超时为准.
 - 消息无法送达时, 客户端会收到带一句可读说明的 JSON-RPC 错误 (代码 -32000),
   而不是一直等待:
 
@@ -104,6 +111,8 @@ claude mcp add autojs6 -e AUTOJS6_MCP_TOKEN=<token> -- autojs6-mcp-bridge --seri
 | Wi-Fi 下手机不可达 | `Cannot reach <url> (EHOSTUNREACH): the phone is not reachable on this network ...` |
 | Host 头不在白名单 | `421 Misdirected Request from <url>: the Host header is not accepted ...` |
 | 监听器已重启 | `The connection to <url> was reset: the listener restarted ...` |
+| 会话已结束且无法开启新会话 | `The phone's MCP session ended (its listener restarted or was switched off) and the bridge could not open a new one: ...` |
+| 路径错误 | `404 Not Found from <url>: the endpoint path is wrong (the plugin serves /mcp) ...` |
 | 启动时 adb 出错 | `adb forward tcp:9637 failed (exit 1): ... Several devices are connected: pass --serial ...` (退出码 3) |
 
 退出码: 正常关闭为 0, 意外错误为 1, 参数无效为 2, `adb forward` 失败为 3.
@@ -134,7 +143,7 @@ npm run pack:check
 
 测试覆盖参数解析, 使用假 runner 的 adb forward 生命周期, 错误映射, 以及
 针对本地假手机的消息流 (协议透传与改写, 会话与协议头, 401 与连接被拒的
-映射, 关闭时终止会话).
+映射, 关闭时终止会话, 手机遗忘旧会话后开启新会话, 以及重开失败).
 
 ## 许可
 

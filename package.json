@@ -1,6 +1,6 @@
 {
   "name": "autojs6-mcp-bridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "stdio to Streamable HTTP bridge for the AutoJs6 MCP Server plugin: lets stdio-only MCP clients such as Claude Desktop reach the phone",
   "keywords": [
     "autojs6",

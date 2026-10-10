@@ -4,12 +4,23 @@ import { UnauthorizedError } from '@modelcontextprotocol/sdk/client/auth.js';
 /** JSON-RPC error code the bridge uses for transport failures it reports on behalf of the phone. */
 export const BRIDGE_ERROR_CODE = -32000;
 
+/** The phone's session ended and the bridge could not open a new one with the client's initialize. */
+export class SessionReopenError extends Error {
+    constructor(cause: unknown) {
+        super('could not open a new MCP session', { cause });
+        this.name = 'SessionReopenError';
+    }
+}
+
 /**
  * Turns a transport failure into one readable sentence for the client (and the log). The phone's
  * own JSON-RPC errors such as PAIRING_REQUIRED never pass through here; they are forwarded as-is.
  */
 export function describeError(error: unknown, url: URL): string {
     const endpoint = url.toString();
+    if (error instanceof SessionReopenError) {
+        return `The phone's MCP session ended (its listener restarted or was switched off) and the bridge could not open a new one: ${describeError(error.cause, url)}`;
+    }
     if (error instanceof StreamableHTTPError || error instanceof UnauthorizedError) {
         const code = error instanceof StreamableHTTPError ? error.code : 401;
         switch (code) {
@@ -18,7 +29,10 @@ export function describeError(error: unknown, url: URL): string {
             case 403:
                 return `403 Forbidden from ${endpoint}: the request was refused by the plugin's allow list. Use a loopback URL over adb forward, or an address listed on the settings page when local network access is on.`;
             case 404:
-                return `404 Not Found from ${endpoint}: the endpoint path is wrong; the plugin serves /mcp.`;
+                if (/session not found/i.test(error.message)) {
+                    return `404 Session not found from ${endpoint}: the phone no longer knows this MCP session; its listener restarted or was switched off.`;
+                }
+                return `404 Not Found from ${endpoint}: the endpoint path is wrong (the plugin serves /mcp), or the phone's MCP session ended when its listener restarted.`;
             case 421:
                 return `421 Misdirected Request from ${endpoint}: the Host header is not accepted; use the address exactly as shown on the plugin settings page.`;
             case 429:
