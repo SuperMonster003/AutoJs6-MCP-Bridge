@@ -4,6 +4,8 @@
 
 - A session the phone no longer knows (its listener restarted after the drawer switch, a port or network change or a plugin update) is opened again: the bridge repeats the client's `initialize` and `notifications/initialized`, sends the refused message again and tells the client to refresh its tool list. 0.1.0 answered every later request with an error that blamed the endpoint path until the client restarted the server.
 - A `404` caused by an ended session is no longer described as a wrong endpoint path; when no new session can be opened, the error says so and gives the reason.
+- Requires Node.js 22 or newer (`engines`); Node.js 18 and 20 have reached their end of life. CI runs the tests on Node.js 22, 24 and 26 on Ubuntu and Windows.
+- Upgrade `@modelcontextprotocol/sdk` 1.30.0 -> 1.32.1.
 
 ## 0.1.0 (2026-09-15)
 

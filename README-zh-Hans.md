@@ -12,7 +12,7 @@
 
 ## 要求
 
-- Node.js 18 或更新版本.
+- Node.js 22 或更新版本 (0.1.0 接受 18; Node.js 18 与 20 已不再获得更新).
 - 在 AutoJs6 抽屉中开启 MCP Server 插件, 并从插件设置页复制令牌.
 - USB 连接需要 Android platform-tools (`adb`) 在 PATH 中, 或通过 `--adb` 指定.
 
@@ -143,7 +143,8 @@ npm run pack:check
 
 测试覆盖参数解析, 使用假 runner 的 adb forward 生命周期, 错误映射, 以及
 针对本地假手机的消息流 (协议透传与改写, 会话与协议头, 401 与连接被拒的
-映射, 关闭时终止会话, 手机遗忘旧会话后开启新会话, 以及重开失败).
+映射, 关闭时终止会话, 手机遗忘旧会话后开启新会话, 以及重开失败). CI 在
+Ubuntu 与 Windows 上以 Node.js 22, 24 与 26 运行这些测试 (`.github/workflows/ci.yml`).
 
 ## 许可
 

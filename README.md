@@ -14,7 +14,7 @@ to allow each new client.
 
 ## Requirements
 
-- Node.js 18 or newer.
+- Node.js 22 or newer (0.1.0 accepted 18; Node.js 18 and 20 no longer receive updates).
 - The AutoJs6 MCP Server plugin switched on in the AutoJs6 drawer, and its
   token copied from the plugin settings page.
 - For USB: Android platform-tools (`adb`) on the PATH or passed with `--adb`.
@@ -164,7 +164,8 @@ Tests cover option parsing, the adb forward lifecycle with a fake runner,
 the error mapping, and the message flow against a local fake phone (protocol
 passthrough and rewrite, session id and protocol headers, 401 and connection
 refused mapping, session termination on close, a new session after the phone
-forgot the old one, and a failed reopen).
+forgot the old one, and a failed reopen). CI runs them on Node.js 22, 24 and 26
+on Ubuntu and Windows (`.github/workflows/ci.yml`).
 
 ## License
 
