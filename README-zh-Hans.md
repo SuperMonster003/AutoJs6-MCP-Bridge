@@ -112,7 +112,7 @@ claude mcp add autojs6 -e AUTOJS6_MCP_TOKEN=<token> -- autojs6-mcp-bridge --seri
 
 | 桥接程序 | 插件 | 桥接程序请求的 MCP 协议 | Node.js | 已验证客户端 |
 | --- | --- | --- | --- | --- |
-| 0.1.0 | AutoJs6 MCP Server 1.0.0 | 透传客户端版本 (插件协商 2025-06-18 或更早); `--protocol` 可覆盖 | 18 或更新 (`engines`); 以 24.15 测试 | Claude Code 2.1.257 (stdio, `claude mcp add ... -- autojs6-mcp-bridge --serial <serial>`) |
+| 0.1.0 | AutoJs6 MCP Server 1.0.1 及以上 (发布前以 1.0.0 开发版验证, 此后 MCP 传输与鉴权未变) | 透传客户端版本 (插件协商 2024-11-05 至 2025-11-25); `--protocol` 可覆盖 | 18 或更新 (`engines`); 以 24.15 测试 | Claude Code 2.1.257 (stdio, `claude mcp add ... -- autojs6-mcp-bridge --serial <serial>`) |
 
 此表需与插件 README 保持一致, 两侧都会列出.
 
