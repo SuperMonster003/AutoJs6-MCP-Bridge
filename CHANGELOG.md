@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 (unreleased)
+## 0.1.1 (2026-10-11)
 
 - A session the phone no longer knows (its listener restarted after the drawer switch, a port or network change or a plugin update) is opened again: the bridge repeats the client's `initialize` and `notifications/initialized`, sends the refused message again and tells the client to refresh its tool list. 0.1.0 answered every later request with an error that blamed the endpoint path until the client restarted the server.
 - A `404` caused by an ended session is no longer described as a wrong endpoint path; when no new session can be opened, the error says so and gives the reason.

@@ -136,6 +136,7 @@ options, 3 when `adb forward` fails.
 
 | Bridge | Plugin | MCP protocol requested by the bridge | Node.js | Verified clients |
 | --- | --- | --- | --- | --- |
+| 0.1.1 | AutoJs6 MCP Server 1.0.1 and later | passes the client's version through (the plugin negotiates 2024-11-05 to 2025-11-25); `--protocol` overrides it; opens a new session by itself after the phone's listener restarts | 22 or newer (`engines`); CI on 22 / 24 / 26, tested with 24.15 | Claude Code 2.1.257 and Claude Desktop 2.9939 (with 0.1.0); the listener restart on Sony XQ-AT72 with plugin 1.0.3 (the plugin's `tools/evidence/bridge_reopen.py`) |
 | 0.1.0 | AutoJs6 MCP Server 1.0.1 and later (verified against the pre-release 1.0.0 build; the MCP transport and authentication have not changed since) | passes the client's version through (the plugin negotiates 2024-11-05 to 2025-11-25); `--protocol` overrides it | 18 or newer (`engines`); tested with 24.15 | Claude Code 2.1.257 (stdio, `claude mcp add ... -- autojs6-mcp-bridge --serial <serial>`) |
 
 Keep this table in step with the plugin README; both sides list it.
