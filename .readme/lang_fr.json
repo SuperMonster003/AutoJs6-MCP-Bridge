@@ -1,0 +1,100 @@
+{
+  "$name": "Français",
+  "text_current_lowercase": "actuel",
+  "h2_languages": "Langues",
+  "text_exit_code": "code de sortie",
+  "h3_documentation": "Documentation multilingue",
+  "p_documentation": "La maintenance de la documentation nécessite Python 3.10 ou ultérieur, sans paquet Python supplémentaire. Les fichiers JSON de `.readme/` et `.changelog/` constituent la source unique des dix langues. Modifiez ces sources et les modèles communs, puis régénérez les fichiers Markdown. Ne modifiez pas les fichiers générés à la main. `.readme/common.json` centralise les liens et les exemples du protocole; `package.json` fournit le nom du paquet et la version à comparer à la dernière entrée du journal.",
+  "p_documentation_commands": "Générer la documentation, la vérifier sans écriture et tester le validateur (sous Windows, `py` peut remplacer `python`)",
+  "p_documentation_check": "Les mêmes commandes sont disponibles via `npm run docs:generate`, `npm run docs:check` et `npm run docs:test`. La CI vérifie les fichiers de langue, les clés et longueurs des listes, les dates et versions, la ponctuation ASCII, les variables non remplacées et les fichiers générés manquants, périmés ou orphelins sur Ubuntu et Windows. Chaque langue produit `.readme/README-<code>.md` et `.changelog/CHANGELOG-<code>.md`. Le `README.md` racine reprend le chinois simplifié; les README et journaux localisés restent dans leurs répertoires respectifs. Le paquet npm inclut tous les documents générés.",
+  "h2_changelog": "Journal des modifications",
+  "text_full_changelog": "Journal complet",
+  "text_plugin_link": "Plugin",
+  "text_mcp_spec_link": "Spécification MCP",
+  "p_intro": "Un petit pont de stdio vers Streamable HTTP pour le [plugin AutoJs6 MCP Server]({{ plugin_url }}). Les clients MCP qui ne peuvent lancer que des serveurs stdio (Claude Desktop, anciennes versions de Cursor et Cline, ou tout client sans transport HTTP) démarrent ce programme; il transmet chaque message JSON-RPC au téléphone par HTTP et renvoie les réponses.",
+  "p_pairing": "Le pont n'ajoute aucun outil, permission ou état propre. Le jeton et l'appairage du plugin sur le téléphone restent applicables, et le téléphone demande toujours d'autoriser chaque nouveau client.",
+  "h2_requirements": "Prérequis",
+  "h2_install": "Installation",
+  "h2_usage": "Utilisation",
+  "h2_client_config": "Configuration des clients",
+  "h2_how_it_works": "Fonctionnement",
+  "h2_compatibility": "Compatibilité",
+  "h2_security": "Sécurité",
+  "h2_development": "Développement",
+  "h2_license": "Licence",
+  "h2_links": "Liens",
+  "requirements": [
+    "Node.js 22 ou ultérieur (0.1.0 acceptait 18; Node.js 18 et 20 ne reçoivent plus de mises à jour).",
+    "Le plugin AutoJs6 MCP Server activé dans le tiroir AutoJs6, avec son jeton copié depuis la page des paramètres du plugin.",
+    "Pour USB: Android platform-tools (`adb`) dans le PATH ou indiqué avec `--adb`."
+  ],
+  "p_install": "`npx autojs6-mcp-bridge` fonctionne aussi, mais les clients démarrent le pont à chaque session; une installation globale accélère donc le démarrage.",
+  "usage_options": [
+    "Point d'accès du téléphone (par défaut: {{ default_url }})",
+    "Exécuter \"adb -s <serial> forward\" pour le port du point d'accès et le supprimer à la sortie",
+    "Exécuter \"adb forward\" sans -s (un seul appareil ou émulateur)",
+    "Exécutable adb (par défaut: adb dans le PATH, ou AUTOJS6_MCP_ADB)",
+    "Demander cette version du protocole MCP au téléphone à la place de celle du client",
+    "Jeton Bearer; préférer la variable d'environnement AUTOJS6_MCP_TOKEN",
+    "Afficher cette aide",
+    "Afficher la version"
+  ],
+  "p_usage": "Le jeton est lu en priorité depuis `AUTOJS6_MCP_TOKEN` pour ne pas apparaître dans la liste des processus; `--token` est accepté pour un usage ponctuel et affiche un avertissement. `--serial` et `--forward` exigent une `--url` de boucle locale; en Wi-Fi, utilisez l'adresse affichée dans les paramètres du plugin et désactivez la redirection.",
+  "p_client_config": "La page des paramètres du plugin permet de copier la configuration HTTP pour les clients compatibles. Pour les clients limités à stdio, utilisez ce pont.",
+  "text_serial_placeholder": "numéro de série donné par adb devices",
+  "p_claude_code": "Claude Code (solution stdio lorsque le transport HTTP est inutilisable)",
+  "p_other_clients": "Pour les autres clients stdio: commande `autojs6-mcp-bridge`, arguments ci-dessus et `AUTOJS6_MCP_TOKEN` dans le bloc d'environnement de leur configuration. En Wi-Fi, remplacez `--serial <serial>` par `--url http://<adresse-du-téléphone>:9637/mcp`.",
+  "how_it_works": [
+    "Les flux stdin / stdout du client transportent du JSON-RPC délimité par des sauts de ligne (transport stdio MCP); le pont utilise les transports du SDK MCP officiel des deux côtés.",
+    "Chaque message est envoyé au téléphone par POST avec `Authorization: Bearer <token>`, le `Mcp-Session-Id` renvoyé par le téléphone et le `MCP-Protocol-Version` négocié. Les réponses JSON ou SSE sont écrites telles quelles sur stdout. Les erreurs du téléphone, comme `PAIRING_REQUIRED` au premier appel d'un nouveau client, sont transmises sans modification; acceptez l'appairage sur le téléphone et laissez le client réessayer.",
+    "`--protocol <date>` remplace le `protocolVersion` de la requête `initialize` du client. Sans cette option, la version du client est transmise telle quelle et le téléphone négocie normalement.",
+    "Avec `--serial` ou `--forward`, le pont exécute `adb forward tcp:<port> tcp:<port>` avant la première requête, puis `adb forward --remove` lorsque le client ferme stdin ou que le processus reçoit SIGINT / SIGTERM. Les requêtes encore en cours à la fin de stdin disposent de 10 s pour se terminer; un appel ponctuel comme `echo '{...}' | autojs6-mcp-bridge` reçoit donc sa réponse.",
+    "La première connexion via une redirection nouvellement créée peut être refusée ou réinitialisée pendant le démarrage de l'écoute du téléphone; le pont répète `initialize` jusqu'à 4 fois, à 500 ms d'intervalle, avant de signaler l'échec. Les requêtes suivantes ne sont jamais répétées, car elles peuvent déjà avoir produit un effet sur le téléphone.",
+    "La session du téléphone se termine à chaque redémarrage de son écoute HTTP (interrupteur du tiroir, changement de port ou de réseau, mise à jour du plugin); le téléphone répond alors `404 Session not found` à l'ancien identifiant de session. Le pont ouvre une nouvelle session pour le client: il répète `initialize` et `notifications/initialized` sans transmettre cet échange au client, puis renvoie le message refusé (le téléphone ne l'avait pas exécuté). La nouvelle session garde le même nom de client, donc l'appairage reste valable. Le client reçoit `notifications/tools/list_changed`, ainsi que les variantes prompts / resources déclarées par le téléphone, car le plugin peut avoir été mis à jour. Une requête encore en cours lors de l'arrêt de l'écoute est perdue; le délai d'attente du client s'applique.",
+    "Si un message ne peut pas être transmis, le client reçoit une erreur JSON-RPC (code -32000) avec une explication lisible, au lieu d'attendre indéfiniment:"
+  ],
+  "error_table_headers": [
+    "Situation",
+    "Début du message"
+  ],
+  "error_situations": [
+    "Jeton refusé",
+    "Téléphone sans écoute ou sans redirection",
+    "Téléphone inaccessible en Wi-Fi",
+    "En-tête Host absent de la liste autorisée",
+    "Écoute redémarrée",
+    "Session terminée et réouverture impossible",
+    "Chemin incorrect",
+    "Problème adb au démarrage"
+  ],
+  "p_exit_codes": "Codes de sortie: 0 pour une fermeture normale, 1 pour une erreur inattendue, 2 pour des options invalides et 3 si `adb forward` échoue.",
+  "compatibility_table_headers": [
+    "Pont",
+    "Plugin",
+    "Protocole MCP demandé par le pont",
+    "Node.js",
+    "Clients vérifiés"
+  ],
+  "compatibility_rows": [
+    [
+      "AutoJs6 MCP Server 1.0.1 et ultérieur",
+      "transmet la version du client (le plugin négocie de 2024-11-05 à 2025-11-25); `--protocol` la remplace; ouvre automatiquement une session après le redémarrage de l'écoute du téléphone",
+      "22 ou ultérieur (`engines`); CI sur 22 / 24 / 26, testé avec 24.15",
+      "Claude Code 2.1.257 et Claude Desktop 2.9939 (avec 0.1.0); redémarrage de l'écoute vérifié sur Sony XQ-AT72 avec le plugin 1.0.3 (`tools/evidence/bridge_reopen.py` du plugin)"
+    ],
+    [
+      "AutoJs6 MCP Server 1.0.1 et ultérieur (vérifié avec la version de développement 1.0.0; transport MCP et authentification inchangés depuis)",
+      "transmet la version du client (le plugin négocie de 2024-11-05 à 2025-11-25); `--protocol` la remplace",
+      "18 ou ultérieur (`engines`); testé avec 24.15",
+      "Claude Code 2.1.257 (stdio, `claude mcp add ... -- autojs6-mcp-bridge --serial <serial>`)"
+    ]
+  ],
+  "p_compatibility": "Maintenez ce tableau en accord avec celui du README du plugin; les deux projets le publient.",
+  "security_points": [
+    "Le jeton autorise le contrôle complet du téléphone par le plugin. Conservez-le dans le bloc d'environnement de la configuration du client, pas dans l'historique du shell ni les arguments du processus. Remplacez-le dans les paramètres du plugin en cas de fuite.",
+    "Le pont communique avec le téléphone en HTTP non chiffré. En USB, le trafic reste dans la redirection adb; en Wi-Fi, utilisez un réseau de confiance et les adresses indiquées dans les paramètres du plugin.",
+    "Seul stderr reçoit les diagnostics; stdout est réservé au protocole. Le jeton n'est jamais journalisé."
+  ],
+  "text_test_comment": "construit dist/ et exécute node --test",
+  "p_tests": "Les tests couvrent les options, le cycle de vie de la redirection adb avec un exécuteur simulé, la conversion des erreurs et les échanges avec un téléphone local simulé (transmission et remplacement du protocole, en-têtes de session et de protocole, erreurs 401 et connexion refusée, fin de session à la fermeture, nouvelle session après l'oubli de l'ancienne et échec de réouverture). La CI les exécute avec Node.js 22, 24 et 26 sous Ubuntu et Windows (`.github/workflows/ci.yml`)."
+}

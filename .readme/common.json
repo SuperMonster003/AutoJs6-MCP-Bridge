@@ -1,0 +1,23 @@
+{
+  "project_name": "AutoJs6 MCP Bridge",
+  "repo_url": "https://github.com/SuperMonster003/AutoJs6-MCP-Bridge",
+  "plugin_url": "https://github.com/SuperMonster003/AutoJs6-Plugin-MCP-Server",
+  "autojs6_url": "https://github.com/SuperMonster003/AutoJs6",
+  "mcp_spec_url": "https://modelcontextprotocol.io/specification",
+  "license_url": "{{ repo_url }}/blob/master/LICENSE",
+  "default_url": "http://127.0.0.1:9637/mcp",
+  "compatibility_versions": [
+    "0.1.1",
+    "0.1.0"
+  ],
+  "error_messages": [
+    "401 Unauthorized from <url>: the token was rejected. Copy it again ...",
+    "Cannot connect to <url> (connection refused): switch MCP Server on ...",
+    "Cannot reach <url> (EHOSTUNREACH): the phone is not reachable on this network ...",
+    "421 Misdirected Request from <url>: the Host header is not accepted ...",
+    "The connection to <url> was reset: the listener restarted ...",
+    "The phone's MCP session ended (its listener restarted or was switched off) and the bridge could not open a new one: ...",
+    "404 Not Found from <url>: the endpoint path is wrong (the plugin serves /mcp) ...",
+    "adb forward tcp:9637 failed (exit 1): ... Several devices are connected: pass --serial ..."
+  ]
+}

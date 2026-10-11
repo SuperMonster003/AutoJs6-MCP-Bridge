@@ -1,0 +1,100 @@
+{
+  "$name": "한국어",
+  "text_current_lowercase": "현재",
+  "h2_languages": "언어 (Languages)",
+  "text_exit_code": "종료 코드",
+  "h3_documentation": "다국어 문서",
+  "p_documentation": "문서 유지 관리에는 Python 3.10 이상이 필요하며 추가 Python 패키지는 필요하지 않습니다. `.readme/`와 `.changelog/`의 JSON 파일이 전체 10개 언어의 유일한 원본입니다. 원본과 공통 템플릿을 수정한 뒤 Markdown 파일을 다시 생성하세요. 생성된 파일은 직접 편집하지 마세요. `.readme/common.json`은 공통 링크와 프로토콜 예제를 관리하며, `package.json`은 패키지 이름과 최신 변경 기록에 맞춰 검사할 버전을 제공합니다.",
+  "p_documentation_commands": "문서 생성, 파일을 쓰지 않는 검사, 검증기 테스트 (Windows에서는 `python` 대신 `py` 사용 가능)",
+  "p_documentation_check": "`npm run docs:generate`, `npm run docs:check`, `npm run docs:test`로도 실행할 수 있습니다. CI는 Ubuntu와 Windows에서 언어 파일 구성, 키와 목록 길이, 출시 날짜와 버전, ASCII 문장 부호, 치환되지 않은 자리표시자, 누락되거나 오래되거나 불필요한 생성 파일을 검사합니다. 각 언어에 대해 `.readme/README-<code>.md`와 `.changelog/CHANGELOG-<code>.md`가 생성됩니다. 루트의 `README.md`는 중국어 간체 버전과 동기화됩니다. 언어별 README와 변경 기록은 각각의 디렉터리에만 저장됩니다. npm 패키지에는 모든 언어의 생성 문서가 포함됩니다.",
+  "h2_changelog": "변경 기록",
+  "text_full_changelog": "전체 변경 기록",
+  "text_plugin_link": "플러그인",
+  "text_mcp_spec_link": "MCP 사양",
+  "p_intro": "[AutoJs6 MCP Server 플러그인]({{ plugin_url }})을 위한 작은 stdio - Streamable HTTP 브리지입니다. stdio 서버만 실행할 수 있는 MCP 클라이언트 (Claude Desktop, 이전 버전의 Cursor와 Cline, HTTP 전송이 없는 클라이언트)가 이 프로그램을 실행하면 각 JSON-RPC 메시지를 HTTP로 휴대폰에 전달하고 응답을 받습니다.",
+  "p_pairing": "브리지는 자체 도구, 권한 또는 상태를 추가하지 않습니다. 플러그인의 토큰과 휴대폰 측 페어링은 그대로 적용되며, 휴대폰은 새 클라이언트마다 허용 여부를 묻습니다.",
+  "h2_requirements": "요구 사항",
+  "h2_install": "설치",
+  "h2_usage": "사용법",
+  "h2_client_config": "클라이언트 설정",
+  "h2_how_it_works": "작동 방식",
+  "h2_compatibility": "호환성",
+  "h2_security": "보안",
+  "h2_development": "개발",
+  "h2_license": "라이선스",
+  "h2_links": "링크",
+  "requirements": [
+    "Node.js 22 이상 (0.1.0은 18을 지원했지만 Node.js 18과 20은 더 이상 업데이트되지 않습니다).",
+    "AutoJs6 서랍에서 MCP Server 플러그인을 켜고 플러그인 설정 페이지에서 토큰을 복사하세요.",
+    "USB 연결: Android platform-tools (`adb`)가 PATH에 있거나 `--adb`로 지정되어야 합니다."
+  ],
+  "p_install": "`npx autojs6-mcp-bridge`도 사용할 수 있지만 클라이언트는 세션마다 브리지를 실행하므로 전역 설치가 시작 속도를 유지하는 데 유리합니다.",
+  "usage_options": [
+    "휴대폰 엔드포인트 (기본값: {{ default_url }})",
+    "엔드포인트 포트에 \"adb -s <serial> forward\"를 실행하고 종료 시 제거",
+    "-s 없이 \"adb forward\" 실행 (단일 기기 또는 에뮬레이터)",
+    "adb 실행 파일 (기본값: PATH의 adb 또는 AUTOJS6_MCP_ADB)",
+    "클라이언트의 버전 대신 이 MCP 프로토콜 버전을 휴대폰에 요청",
+    "Bearer 토큰; 환경 변수 AUTOJS6_MCP_TOKEN 사용 권장",
+    "도움말 표시",
+    "버전 표시"
+  ],
+  "p_usage": "토큰이 프로세스 목록에 노출되지 않도록 `AUTOJS6_MCP_TOKEN`에서 먼저 읽습니다. `--token`은 일회성 사용을 위해 허용되며 경고를 출력합니다. `--serial`과 `--forward`에는 루프백 `--url`이 필요합니다. Wi-Fi에서는 플러그인 설정 페이지의 주소를 사용하고 포워딩을 끄세요.",
+  "p_client_config": "플러그인 설정 페이지에서 HTTP를 지원하는 클라이언트용 설정을 복사할 수 있습니다. stdio만 지원하는 클라이언트는 이 브리지를 지정하세요.",
+  "text_serial_placeholder": "adb devices에 표시되는 일련번호",
+  "p_claude_code": "Claude Code (HTTP 전송을 사용할 수 없을 때의 stdio 대안)",
+  "p_other_clients": "다른 stdio 클라이언트: 명령은 `autojs6-mcp-bridge`, 인수는 위와 같으며 설정의 환경 변수 블록에 `AUTOJS6_MCP_TOKEN`을 넣습니다. Wi-Fi에서는 `--serial <serial>`을 `--url http://<휴대폰-주소>:9637/mcp`로 바꾸세요.",
+  "how_it_works": [
+    "클라이언트의 stdin / stdout은 줄바꿈으로 구분한 JSON-RPC (MCP stdio 전송)를 전달합니다. 브리지는 양쪽 모두 공식 MCP SDK 전송 구현을 사용합니다.",
+    "각 메시지는 `Authorization: Bearer <token>`, 휴대폰이 반환한 `Mcp-Session-Id`, 협상된 `MCP-Protocol-Version`을 포함해 휴대폰으로 POST됩니다. JSON 또는 SSE 응답은 그대로 stdout에 기록됩니다. 새 클라이언트의 첫 호출에서 발생하는 `PAIRING_REQUIRED` 같은 휴대폰 자체 오류도 그대로 전달됩니다. 휴대폰에서 페어링을 허용한 뒤 클라이언트가 다시 시도하게 하세요.",
+    "`--protocol <date>`는 클라이언트의 `initialize` 요청에 있는 `protocolVersion`을 바꿉니다. 지정하지 않으면 클라이언트 버전을 그대로 전달하고 휴대폰이 평소대로 협상합니다.",
+    "`--serial` 또는 `--forward`를 지정하면 첫 요청 전에 `adb forward tcp:<port> tcp:<port>`를 실행합니다. 클라이언트가 stdin을 닫거나 프로세스가 SIGINT / SIGTERM을 받으면 `adb forward --remove`를 실행합니다. stdin이 끝날 때 진행 중인 요청은 최대 10 s 더 기다리므로 `echo '{...}' | autojs6-mcp-bridge` 같은 일회성 호출도 응답을 받을 수 있습니다.",
+    "새 포워딩을 만든 직후에는 휴대폰 리스너가 준비 중이어서 첫 연결이 거부되거나 재설정될 수 있습니다. 브리지는 `initialize`를 500 ms 간격으로 최대 4회 재전송한 뒤 실패를 알립니다. 이후 요청은 이미 휴대폰에 영향을 주었을 수 있으므로 재전송하지 않습니다.",
+    "휴대폰 리스너가 다시 시작될 때마다 (서랍 스위치, 포트 또는 네트워크 변경, 플러그인 업데이트) 세션이 끝나며, 이전 세션 id에 `404 Session not found`를 반환합니다. 브리지는 클라이언트를 대신해 새 세션을 엽니다. `initialize`와 `notifications/initialized`를 재전송하되 이 교환은 클라이언트에 전달하지 않고, 거부된 메시지를 다시 보냅니다 (휴대폰은 아직 실행하지 않았습니다). 새 세션은 같은 클라이언트 이름을 쓰므로 페어링이 유지됩니다. 업데이트 가능성에 따라 `notifications/tools/list_changed`와 휴대폰이 선언한 prompts / resources 알림도 보냅니다. 리스너가 멈출 때 실행 중인 요청은 사라지며 클라이언트 자체 시간 제한이 적용됩니다.",
+    "메시지를 전달할 수 없으면 클라이언트가 계속 기다리는 대신 읽기 쉬운 설명이 담긴 JSON-RPC 오류 (코드 -32000)를 받습니다:"
+  ],
+  "error_table_headers": [
+    "상황",
+    "메시지 시작 부분"
+  ],
+  "error_situations": [
+    "토큰 거부",
+    "휴대폰이 수신 대기 중이 아니거나 포워딩 없음",
+    "Wi-Fi에서 휴대폰에 도달할 수 없음",
+    "Host 헤더가 허용 목록에 없음",
+    "리스너 재시작",
+    "세션이 끝났고 새 세션을 열 수 없음",
+    "잘못된 경로",
+    "시작 시 adb 문제"
+  ],
+  "p_exit_codes": "종료 코드: 정상 종료 0, 예기치 않은 오류 1, 잘못된 옵션 2, `adb forward` 실패 3.",
+  "compatibility_table_headers": [
+    "브리지",
+    "플러그인",
+    "브리지가 요청하는 MCP 프로토콜",
+    "Node.js",
+    "검증된 클라이언트"
+  ],
+  "compatibility_rows": [
+    [
+      "AutoJs6 MCP Server 1.0.1 이상",
+      "클라이언트 버전 전달 (플러그인이 2024-11-05부터 2025-11-25까지 협상); `--protocol`로 재정의; 휴대폰 리스너 재시작 후 새 세션 자동 생성",
+      "22 이상 (`engines`); CI는 22 / 24 / 26, 24.15로 테스트",
+      "Claude Code 2.1.257과 Claude Desktop 2.9939 (0.1.0으로 검증); 리스너 재시작은 Sony XQ-AT72와 플러그인 1.0.3으로 검증 (플러그인의 `tools/evidence/bridge_reopen.py`)"
+    ],
+    [
+      "AutoJs6 MCP Server 1.0.1 이상 (출시 전 1.0.0 개발 빌드로 검증; 이후 MCP 전송 및 인증 변경 없음)",
+      "클라이언트 버전 전달 (플러그인이 2024-11-05부터 2025-11-25까지 협상); `--protocol`로 재정의",
+      "18 이상 (`engines`); 24.15로 테스트",
+      "Claude Code 2.1.257 (stdio, `claude mcp add ... -- autojs6-mcp-bridge --serial <serial>`)"
+    ]
+  ],
+  "p_compatibility": "이 표는 플러그인 README와 동일하게 유지하세요. 두 프로젝트 모두 이 표를 제공합니다.",
+  "security_points": [
+    "토큰은 플러그인을 통한 휴대폰의 전체 제어를 허용합니다. 셸 기록이나 프로세스 인수가 아닌 클라이언트 설정의 환경 변수 블록에 보관하세요. 유출되면 플러그인 설정 페이지에서 교체하세요.",
+    "브리지는 휴대폰과 평문 HTTP로 통신합니다. USB에서는 트래픽이 adb forward 안에 머뭅니다. Wi-Fi에서는 신뢰할 수 있는 네트워크와 플러그인 설정 페이지의 주소를 사용하세요.",
+    "진단 정보는 stderr에만 기록하며 stdout은 프로토콜 전용입니다. 토큰은 로그에 기록하지 않습니다."
+  ],
+  "text_test_comment": "dist/ 빌드 후 node --test 실행",
+  "p_tests": "테스트는 옵션 파싱, 가짜 runner를 통한 adb forward 수명 주기, 오류 매핑, 로컬 가짜 휴대폰과의 메시지 흐름을 다룹니다. 프로토콜 전달 및 변경, 세션 및 프로토콜 헤더, 401과 연결 거부 매핑, 종료 시 세션 해제, 이전 세션 소실 후 새 세션 생성, 재개 실패를 확인합니다. CI는 Ubuntu와 Windows의 Node.js 22, 24, 26에서 실행합니다 (`.github/workflows/ci.yml`)."
+}

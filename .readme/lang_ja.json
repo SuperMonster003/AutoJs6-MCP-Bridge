@@ -1,0 +1,100 @@
+{
+  "$name": "日本語",
+  "text_current_lowercase": "現在",
+  "h2_languages": "言語 (Languages)",
+  "text_exit_code": "終了コード",
+  "h3_documentation": "多言語ドキュメント",
+  "p_documentation": "ドキュメントの保守には Python 3.10 以降が必要です. 追加の Python パッケージは不要です. `.readme/` と `.changelog/` の JSON ファイルが全 10 言語の唯一の原稿です. 原稿と共通テンプレートを編集してから Markdown を再生成してください. 生成ファイルは直接編集しません. `.readme/common.json` は共通リンクとプロトコルの例を管理します. `package.json` はパッケージ名と, 最新の変更履歴と照合するバージョンを提供します.",
+  "p_documentation_commands": "ドキュメントの生成, 書き込みを行わない検証, 検証処理のテスト (Windows では `python` の代わりに `py` も使用可能)",
+  "p_documentation_check": "`npm run docs:generate`, `npm run docs:check`, `npm run docs:test` でも実行できます. CI は Ubuntu と Windows で言語ファイルの集合, キーとリストの長さ, リリース日とバージョン, ASCII 句読点, 未置換のプレースホルダー, 生成ファイルの不足, 不一致, 余分なファイルを検証します. 各言語の出力は `.readme/README-<code>.md` と `.changelog/CHANGELOG-<code>.md` です. ルートの `README.md` は簡体字中国語版と同期します. 各言語の README と変更履歴はそれぞれのディレクトリにのみ保存します. npm パッケージには全言語の生成ドキュメントが含まれます.",
+  "h2_changelog": "変更履歴",
+  "text_full_changelog": "すべての変更履歴",
+  "text_plugin_link": "プラグイン",
+  "text_mcp_spec_link": "MCP 仕様",
+  "p_intro": "[AutoJs6 MCP Server プラグイン]({{ plugin_url }}) 用の小さな stdio から Streamable HTTP へのブリッジです. stdio サーバーのみを起動できる MCP クライアント (Claude Desktop, 旧版の Cursor や Cline, HTTP トランスポートのないクライアント) がこのプログラムを起動し, 各 JSON-RPC メッセージを HTTP でスマートフォンへ転送して応答を受け取ります.",
+  "p_pairing": "ブリッジは独自のツール, 権限, 状態を追加しません. プラグインのトークンとスマートフォン側のペアリングは引き続き有効で, 新しいクライアントごとにスマートフォンで許可を求めます.",
+  "h2_requirements": "要件",
+  "h2_install": "インストール",
+  "h2_usage": "使い方",
+  "h2_client_config": "クライアント設定",
+  "h2_how_it_works": "動作の仕組み",
+  "h2_compatibility": "互換性",
+  "h2_security": "セキュリティ",
+  "h2_development": "開発",
+  "h2_license": "ライセンス",
+  "h2_links": "リンク",
+  "requirements": [
+    "Node.js 22 以降 (0.1.0 は 18 に対応していましたが, Node.js 18 と 20 の更新は終了しています).",
+    "AutoJs6 のドロワーで MCP Server プラグインを有効にし, プラグイン設定ページからトークンをコピーしてください.",
+    "USB 接続の場合: Android platform-tools (`adb`) を PATH に追加するか, `--adb` で指定してください."
+  ],
+  "p_install": "`npx autojs6-mcp-bridge` も利用できますが, クライアントはセッションごとにブリッジを起動するため, グローバルインストールの方が速く起動できます.",
+  "usage_options": [
+    "スマートフォンのエンドポイント (既定: {{ default_url }})",
+    "エンドポイントのポートに \"adb -s <serial> forward\" を実行し, 終了時に解除",
+    "-s なしで \"adb forward\" を実行 (端末またはエミュレーターが 1 台の場合)",
+    "adb 実行ファイル (既定: PATH 上の adb, または AUTOJS6_MCP_ADB)",
+    "クライアントの指定に代えて, この MCP プロトコルバージョンをスマートフォンへ要求",
+    "Bearer トークン; 環境変数 AUTOJS6_MCP_TOKEN の使用を推奨",
+    "ヘルプを表示",
+    "バージョンを表示"
+  ],
+  "p_usage": "トークンはプロセス一覧に表示されないよう, `AUTOJS6_MCP_TOKEN` から優先して読み取ります. `--token` は一時的な利用向けで, 警告を出力します. `--serial` と `--forward` にはループバックの `--url` が必要です. Wi-Fi ではプラグイン設定ページのアドレスを使用し, 転送を無効にしてください.",
+  "p_client_config": "プラグイン設定ページでは HTTP 対応クライアント向けの設定をコピーできます. stdio のみのクライアントでは, このブリッジを指定してください.",
+  "text_serial_placeholder": "adb devices に表示されるシリアル番号",
+  "p_claude_code": "Claude Code (HTTP トランスポートを利用できない場合の stdio 代替設定)",
+  "p_other_clients": "その他の stdio クライアント: コマンドに `autojs6-mcp-bridge`, 引数に上記の値, 設定の環境変数ブロックに `AUTOJS6_MCP_TOKEN` を指定します. Wi-Fi では `--serial <serial>` を `--url http://<スマートフォンのアドレス>:9637/mcp` に置き換えてください.",
+  "how_it_works": [
+    "クライアントの stdin / stdout は改行区切りの JSON-RPC (MCP stdio トランスポート) を運びます. ブリッジは両側で公式 MCP SDK のトランスポートを使用します.",
+    "各メッセージは `Authorization: Bearer <token>`, スマートフォンが返した `Mcp-Session-Id`, ネゴシエーション済みの `MCP-Protocol-Version` を付けてスマートフォンへ POST されます. JSON と SSE のどちらの応答も変更せず stdout に書き戻します. 新規クライアントの初回呼び出しに対する `PAIRING_REQUIRED` など, スマートフォン自身のエラーもそのまま転送します. スマートフォンでペアリングを許可し, クライアントに再試行させてください.",
+    "`--protocol <date>` はクライアントの `initialize` リクエストにある `protocolVersion` を書き換えます. 未指定の場合はクライアントのバージョンをそのまま渡し, スマートフォンが通常どおりネゴシエーションします.",
+    "`--serial` または `--forward` を指定すると, 最初のリクエスト前に `adb forward tcp:<port> tcp:<port>` を実行します. クライアントが stdin を閉じるか, プロセスが SIGINT / SIGTERM を受信すると `adb forward --remove` を実行します. stdin 終了時に処理中のリクエストは最大 10 s 待つため, `echo '{...}' | autojs6-mcp-bridge` のような単発の呼び出しでも応答を受け取れます.",
+    "転送の作成直後はスマートフォンのリスナーが準備中で, 最初の接続が拒否またはリセットされることがあります. ブリッジは `initialize` を 500 ms 間隔で最大 4 回再送してから失敗を報告します. それ以降のリクエストは, スマートフォンで既に処理された可能性があるため再送しません.",
+    "スマートフォンのリスナーが再起動するたびに (ドロワーのスイッチ, ポートやネットワークの変更, プラグイン更新), セッションは終了し, 古いセッション id に `404 Session not found` が返ります. ブリッジはクライアントに代わって新しいセッションを開きます. クライアントの `initialize` と `notifications/initialized` を再送し, この交換をクライアントに転送せず, 拒否されたメッセージを再送します (スマートフォンはまだ実行していません). クライアント名は同じなのでペアリングは有効です. 更新の可能性に対応して `notifications/tools/list_changed` と, スマートフォンが宣言する prompts / resources の通知もクライアントへ送ります. リスナー停止時に実行中のリクエストは失われ, クライアント側のタイムアウトが適用されます.",
+    "メッセージを配信できない場合, クライアントは待ち続ける代わりに, 読みやすい説明付きの JSON-RPC エラー (コード -32000) を受け取ります:"
+  ],
+  "error_table_headers": [
+    "状況",
+    "メッセージの先頭"
+  ],
+  "error_situations": [
+    "トークンが拒否された",
+    "スマートフォンが待ち受けていない, または転送がない",
+    "Wi-Fi 経由で到達できない",
+    "Host ヘッダーが許可リストにない",
+    "リスナーが再起動した",
+    "セッションが終了し, 新しいセッションを開けない",
+    "パスが誤っている",
+    "起動時の adb エラー"
+  ],
+  "p_exit_codes": "終了コード: 正常終了は 0, 予期しないエラーは 1, 無効なオプションは 2, `adb forward` の失敗は 3 です.",
+  "compatibility_table_headers": [
+    "ブリッジ",
+    "プラグイン",
+    "ブリッジが要求する MCP プロトコル",
+    "Node.js",
+    "検証済みクライアント"
+  ],
+  "compatibility_rows": [
+    [
+      "AutoJs6 MCP Server 1.0.1 以降",
+      "クライアントのバージョンを転送 (プラグインは 2024-11-05 から 2025-11-25 をネゴシエーション); `--protocol` で上書き可能; スマートフォンのリスナー再起動後に新しいセッションを自動作成",
+      "22 以降 (`engines`); CI は 22 / 24 / 26, 24.15 で検証",
+      "Claude Code 2.1.257 と Claude Desktop 2.9939 (0.1.0 で検証); リスナー再起動は Sony XQ-AT72 とプラグイン 1.0.3 で検証 (プラグインの `tools/evidence/bridge_reopen.py`)"
+    ],
+    [
+      "AutoJs6 MCP Server 1.0.1 以降 (公開前の 1.0.0 開発版で検証済み; 以後 MCP トランスポートと認証の変更なし)",
+      "クライアントのバージョンを転送 (プラグインは 2024-11-05 から 2025-11-25 をネゴシエーション); `--protocol` で上書き可能",
+      "18 以降 (`engines`); 24.15 で検証",
+      "Claude Code 2.1.257 (stdio, `claude mcp add ... -- autojs6-mcp-bridge --serial <serial>`)"
+    ]
+  ],
+  "p_compatibility": "この表はプラグインの README と同期してください. 両方に掲載されています.",
+  "security_points": [
+    "トークンはプラグインを通じたスマートフォンの完全な制御を許可します. シェル履歴やプロセス引数ではなく, クライアント設定の環境変数ブロックに保存してください. 漏えいした場合はプラグイン設定ページで更新してください.",
+    "ブリッジはスマートフォンと平文 HTTP で通信します. USB では通信は adb forward 内に留まります. Wi-Fi では信頼できるネットワークとプラグイン設定ページのアドレスを使用してください.",
+    "診断情報は stderr のみに出力し, stdout はプロトコル専用です. トークンはログに記録しません."
+  ],
+  "text_test_comment": "dist/ をビルドして node --test を実行",
+  "p_tests": "テストはオプション解析, 模擬 runner による adb forward のライフサイクル, エラー変換, ローカルの模擬スマートフォンとのメッセージ交換を対象とします. プロトコルの転送と書き換え, セッションとプロトコルのヘッダー, 401 と接続拒否の変換, 終了時のセッション破棄, 古いセッションの消失後の再作成, 再作成失敗を確認します. CI は Ubuntu と Windows の Node.js 22, 24, 26 で実行します (`.github/workflows/ci.yml`)."
+}

@@ -1,0 +1,34 @@
+{
+  "changelog_label_hint": "힌트",
+  "changelog_label_feature": "기능",
+  "changelog_label_fix": "수정",
+  "changelog_label_improvement": "개선",
+  "changelog_label_dependency": "의존성",
+  "$data": {
+    "v0.1.1": {
+      "released_date": "2026/10/11",
+      "hint": [
+        "Node.js 22 이상 필요 (`engines`); Node.js 18과 20은 지원 종료. CI는 Ubuntu와 Windows에서 Node.js 22, 24, 26으로 테스트 실행"
+      ],
+      "fix": [
+        "휴대폰이 잊어버린 세션 (서랍 스위치, 포트 또는 네트워크 변경, 플러그인 업데이트 후 리스너 재시작)을 다시 열도록 변경. 브리지는 `initialize`와 `notifications/initialized`를 재전송하고 거부된 메시지를 다시 보내며 클라이언트에 도구 목록 갱신을 알림. 0.1.0에서는 클라이언트가 서버를 재시작할 때까지 모든 후속 요청에 경로를 원인으로 잘못 지목하는 오류를 반환했음",
+        "세션 종료로 발생한 `404`를 잘못된 엔드포인트 경로로 설명하지 않도록 변경. 새 세션을 열 수 없으면 오류에 상황과 원인을 표시"
+      ],
+      "improvement": [
+        "공통 템플릿과 JSON 원본에서 10개 언어의 README 및 변경 기록 자동 생성. CI에서 읽기 전용 검사 수행, npm 패키지에 모든 언어의 생성 문서 포함"
+      ],
+      "dependency": [
+        "`@modelcontextprotocol/sdk` 1.30.0 -> 1.32.1 업그레이드"
+      ]
+    },
+    "v0.1.0": {
+      "released_date": "2026/09/15",
+      "feature": [
+        "첫 출시: stdio MCP 클라이언트를 Streamable HTTP를 통해 AutoJs6 MCP Server 플러그인에 연결",
+        "`--url`, `--serial` / `--forward` (브리지 수명 동안 adb forward 유지), `--adb`, `--protocol`, `--token` 지원; 토큰은 `AUTOJS6_MCP_TOKEN`에서 우선 읽음",
+        "전달 실패 (토큰 거부, 휴대폰 수신 대기 중지, 네트워크 도달 불가, 허용 목록 거부)를 읽기 쉬운 JSON-RPC 오류로 반환. `PAIRING_REQUIRED` 같은 휴대폰 자체 오류는 그대로 전달",
+        "새 adb forward의 첫 연결이 거부되거나 재설정되면 `initialize`를 최대 4회 재전송. stdin 종료 시 진행 중인 요청은 최대 10 s 동안 완료를 기다린 뒤 종료"
+      ]
+    }
+  }
+}

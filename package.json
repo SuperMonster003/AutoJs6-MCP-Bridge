@@ -29,8 +29,8 @@
   "files": [
     "dist",
     "README.md",
-    "README-zh-Hans.md",
-    "CHANGELOG.md",
+    ".readme/README-*.md",
+    ".changelog/CHANGELOG-*.md",
     "LICENSE"
   ],
   "engines": {
@@ -39,6 +39,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test",
+    "docs:generate": "python .python/generate_markdown.py",
+    "docs:check": "python .python/generate_markdown.py --check",
+    "docs:test": "python -m unittest discover -s .python/tests",
     "prepack": "npm run build",
     "pack:check": "npm pack --dry-run"
   },

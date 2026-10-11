@@ -1,0 +1,100 @@
+{
+  "$name": "English",
+  "text_current_lowercase": "current",
+  "h2_languages": "Languages",
+  "text_exit_code": "exit code",
+  "h3_documentation": "Multilingual documentation",
+  "p_documentation": "Python 3.10 or newer is required for documentation maintenance; no extra Python packages are needed. The JSON files in `.readme/` and `.changelog/` are the single source for all ten languages. Edit these sources and the shared templates, then regenerate the Markdown files. Do not edit generated files by hand. `.readme/common.json` holds shared URLs and protocol examples; `package.json` supplies the package name and the version checked against the latest changelog entry.",
+  "p_documentation_commands": "Generate the documentation, check it without writing, and test the validator (Windows can use `py` in place of `python`)",
+  "p_documentation_check": "The same commands are available as `npm run docs:generate`, `npm run docs:check`, and `npm run docs:test`. CI checks all language files, keys and list lengths, release dates and versions, ASCII punctuation, unresolved placeholders, and missing, stale or orphan generated files on Ubuntu and Windows. `.readme/README-<code>.md` and `.changelog/CHANGELOG-<code>.md` are generated for every language. Root `README.md` mirrors Simplified Chinese; localized README and changelog files live only in their respective directories. The npm package includes all generated language documents.",
+  "h2_changelog": "Changelog",
+  "text_full_changelog": "Full changelog",
+  "text_plugin_link": "Plugin",
+  "text_mcp_spec_link": "MCP specification",
+  "p_intro": "A small stdio to Streamable HTTP bridge for the [AutoJs6 MCP Server plugin]({{ plugin_url }}). MCP clients that can only launch stdio servers (Claude Desktop, older Cursor and Cline builds, anything without an HTTP transport) start this program; it forwards every JSON-RPC message to the phone over HTTP and returns the answers.",
+  "p_pairing": "The bridge does not add tools, permissions or state of its own. The token and the phone-side pairing of the plugin still apply, and the phone still asks you to allow each new client.",
+  "h2_requirements": "Requirements",
+  "h2_install": "Install",
+  "h2_usage": "Usage",
+  "h2_client_config": "Client configuration",
+  "h2_how_it_works": "How it works",
+  "h2_compatibility": "Compatibility",
+  "h2_security": "Security",
+  "h2_development": "Development",
+  "h2_license": "License",
+  "h2_links": "Links",
+  "requirements": [
+    "Node.js 22 or newer (0.1.0 accepted 18; Node.js 18 and 20 no longer receive updates).",
+    "The AutoJs6 MCP Server plugin switched on in the AutoJs6 drawer, and its token copied from the plugin settings page.",
+    "For USB: Android platform-tools (`adb`) on the PATH or passed with `--adb`."
+  ],
+  "p_install": "`npx autojs6-mcp-bridge` works too, but clients start the bridge on every session, so a global install keeps startup fast.",
+  "usage_options": [
+    "Endpoint of the phone (default: {{ default_url }})",
+    "Run \"adb -s <serial> forward\" for the endpoint port and remove it on exit",
+    "Run \"adb forward\" without -s (single device or emulator)",
+    "adb executable (default: adb on the PATH, or AUTOJS6_MCP_ADB)",
+    "Request this MCP protocol version from the phone instead of the client's",
+    "Bearer token; prefer the AUTOJS6_MCP_TOKEN environment variable",
+    "Show this help",
+    "Show the version"
+  ],
+  "p_usage": "The token is read from `AUTOJS6_MCP_TOKEN` first so that it does not appear in process listings; `--token` is accepted for one-off use and prints a warning. `--serial` and `--forward` require a loopback `--url`; over Wi-Fi pass the address shown on the plugin settings page and leave forwarding off.",
+  "p_client_config": "The plugin settings page copies the HTTP configuration for clients that support it. For stdio-only clients, point them at this bridge instead.",
+  "text_serial_placeholder": "serial from adb devices",
+  "p_claude_code": "Claude Code (stdio fallback when the HTTP transport cannot be used)",
+  "p_other_clients": "Any other stdio client: command `autojs6-mcp-bridge`, arguments as above, and `AUTOJS6_MCP_TOKEN` in the environment block of its configuration. Over Wi-Fi replace `--serial <serial>` with `--url http://<phone-address>:9637/mcp`.",
+  "how_it_works": [
+    "The client's stdin / stdout carry newline-delimited JSON-RPC (the MCP stdio transport); the bridge uses the official MCP SDK transports on both sides.",
+    "Each message is POSTed to the phone with `Authorization: Bearer <token>`, the `Mcp-Session-Id` returned by the phone and the negotiated `MCP-Protocol-Version`. Responses arrive as JSON or as SSE and are written back to stdout unchanged. The phone's own errors, such as `PAIRING_REQUIRED` on the first call of a new client, pass through as they are; accept the pairing prompt on the phone and let the client retry.",
+    "`--protocol <date>` rewrites the `protocolVersion` of the client's `initialize` request. Without it the client's version is passed through and the phone negotiates as usual.",
+    "With `--serial` or `--forward`, the bridge runs `adb forward tcp:<port> tcp:<port>` before the first request and `adb forward --remove` when the client closes stdin or the process receives SIGINT / SIGTERM. Requests that are still on their way to the phone when stdin ends get up to 10 s to finish, so a one-shot `echo '{...}' | autojs6-mcp-bridge` still receives its answer.",
+    "The first connection through a forward that was just created can be refused or reset while the phone's listener is coming up; the bridge repeats `initialize` up to 4 times (500 ms apart) before reporting the failure. Later requests are never repeated, because they may have already acted on the phone.",
+    "The phone's session ends whenever its listener restarts (the drawer switch, a port or network change, a plugin update), and the phone then answers `404 Session not found` for the old session id. The bridge opens a new session on the client's behalf: it repeats the client's `initialize` and `notifications/initialized`, keeps that exchange to itself, and sends the refused message again (the phone had not acted on it). The new session carries the same client name, so the pairing on the phone still applies, and the client is sent `notifications/tools/list_changed` (and the prompts / resources variants the phone declares) because the phone may have been updated. A request that was still running when the listener stopped is lost with it; the client's own timeout applies.",
+    "When a message cannot be delivered, the client receives a JSON-RPC error (code -32000) with one readable sentence instead of a hanging request:"
+  ],
+  "error_table_headers": [
+    "Situation",
+    "Message starts with"
+  ],
+  "error_situations": [
+    "Token rejected",
+    "Phone not listening or no forward",
+    "Phone unreachable over Wi-Fi",
+    "Host header not on the allow list",
+    "Listener restarted",
+    "Session ended and no new one could be opened",
+    "Wrong path",
+    "adb problems at startup"
+  ],
+  "p_exit_codes": "Exit codes: 0 on a normal close, 1 on an unexpected error, 2 for invalid options, 3 when `adb forward` fails.",
+  "compatibility_table_headers": [
+    "Bridge",
+    "Plugin",
+    "MCP protocol requested by the bridge",
+    "Node.js",
+    "Verified clients"
+  ],
+  "compatibility_rows": [
+    [
+      "AutoJs6 MCP Server 1.0.1 and later",
+      "passes the client's version through (the plugin negotiates 2024-11-05 to 2025-11-25); `--protocol` overrides it; opens a new session by itself after the phone's listener restarts",
+      "22 or newer (`engines`); CI on 22 / 24 / 26, tested with 24.15",
+      "Claude Code 2.1.257 and Claude Desktop 2.9939 (with 0.1.0); the listener restart on Sony XQ-AT72 with plugin 1.0.3 (the plugin's `tools/evidence/bridge_reopen.py`)"
+    ],
+    [
+      "AutoJs6 MCP Server 1.0.1 and later (verified against the pre-release 1.0.0 build; the MCP transport and authentication have not changed since)",
+      "passes the client's version through (the plugin negotiates 2024-11-05 to 2025-11-25); `--protocol` overrides it",
+      "18 or newer (`engines`); tested with 24.15",
+      "Claude Code 2.1.257 (stdio, `claude mcp add ... -- autojs6-mcp-bridge --serial <serial>`)"
+    ]
+  ],
+  "p_compatibility": "Keep this table in step with the plugin README; both sides list it.",
+  "security_points": [
+    "The token authorizes full control of the phone through the plugin. Keep it in the environment block of the client configuration, not in shell history or process arguments, and rotate it from the plugin settings page if it leaks.",
+    "The bridge talks plain HTTP to the phone. Over USB the traffic stays on the adb forward; over Wi-Fi use a trusted network and the addresses listed on the plugin settings page.",
+    "Only stderr carries diagnostics; stdout is reserved for the protocol. The token is never logged."
+  ],
+  "text_test_comment": "builds dist/ and runs node --test",
+  "p_tests": "Tests cover option parsing, the adb forward lifecycle with a fake runner, the error mapping, and the message flow against a local fake phone (protocol passthrough and rewrite, session id and protocol headers, 401 and connection refused mapping, session termination on close, a new session after the phone forgot the old one, and a failed reopen). CI runs them on Node.js 22, 24 and 26 on Ubuntu and Windows (`.github/workflows/ci.yml`)."
+}

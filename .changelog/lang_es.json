@@ -1,0 +1,34 @@
+{
+  "changelog_label_hint": "Aviso",
+  "changelog_label_feature": "Función",
+  "changelog_label_fix": "Corrección",
+  "changelog_label_improvement": "Mejora",
+  "changelog_label_dependency": "Dependencia",
+  "$data": {
+    "v0.1.1": {
+      "released_date": "2026/10/11",
+      "hint": [
+        "Requiere Node.js 22 o posterior (`engines`); Node.js 18 y 20 han llegado al final de su vida útil. CI ejecuta las pruebas con Node.js 22, 24 y 26 en Ubuntu y Windows"
+      ],
+      "fix": [
+        "Se vuelve a abrir una sesión que el teléfono ha olvidado (reinicio de la escucha tras cambiar el interruptor, puerto o red, o actualizar el plugin): el puente repite `initialize` y `notifications/initialized`, reenvía el mensaje rechazado e indica al cliente que actualice su lista de herramientas. En 0.1.0, las solicitudes posteriores devolvían un error de ruta hasta que el cliente reiniciaba el servidor",
+        "Un `404` causado por una sesión terminada ya no se describe como una ruta incorrecta; si no se puede abrir otra sesión, el error lo indica y explica el motivo"
+      ],
+      "improvement": [
+        "Generación automática del README y el registro en diez idiomas mediante plantillas compartidas y fuentes JSON, con validación sin escritura en CI y todos los documentos generados incluidos en el paquete npm"
+      ],
+      "dependency": [
+        "Actualización de `@modelcontextprotocol/sdk` 1.30.0 -> 1.32.1"
+      ]
+    },
+    "v0.1.0": {
+      "released_date": "2026/09/15",
+      "feature": [
+        "Primera versión: conecta un cliente MCP stdio con el plugin AutoJs6 MCP Server mediante Streamable HTTP",
+        "Opciones `--url`, `--serial` / `--forward` (reenvío adb durante la vida del puente), `--adb`, `--protocol`, `--token`; el token se lee primero de `AUTOJS6_MCP_TOKEN`",
+        "Los fallos de entrega (token rechazado, teléfono sin escuchar, red inaccesible, rechazo de la lista permitida) se devuelven como errores JSON-RPC legibles; los errores propios del teléfono como `PAIRING_REQUIRED` se transmiten sin cambios",
+        "`initialize` se repite hasta 4 veces si la primera conexión por un reenvío adb nuevo se rechaza o reinicia; las solicitudes en curso al terminar stdin disponen de hasta 10 s para completarse antes de que salga el puente"
+      ]
+    }
+  }
+}

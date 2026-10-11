@@ -1,0 +1,100 @@
+{
+  "$name": "繁體中文 (香港)",
+  "text_current_lowercase": "當前",
+  "h2_languages": "語言 (Languages)",
+  "text_exit_code": "結束代碼",
+  "h3_documentation": "多語言文件",
+  "p_documentation": "維護文件需要 Python 3.10 或更新版本, 無需安裝額外的 Python 套件. `.readme/` 與 `.changelog/` 中的 JSON 檔案是全部 10 種語言的唯一文案來源. 請修改這些來源檔案與共用模板後重新生成 Markdown, 不要手動編輯生成的檔案. `.readme/common.json` 集中維護共用連結與協定範例; `package.json` 提供套件名稱, 並用於驗證最新更新日誌的版本.",
+  "p_documentation_commands": "生成文件, 執行只讀檢查, 並測試驗證器 (Windows 可用 `py` 取代 `python`)",
+  "p_documentation_check": "也可使用 `npm run docs:generate`, `npm run docs:check` 與 `npm run docs:test`. CI 在 Ubuntu 與 Windows 上檢查語言檔案集合, 欄位與清單長度, 發行日期與版本, ASCII 標點, 未替換預留位置, 以及缺少, 過期或多餘的生成檔案. 每種語言生成 `.readme/README-<code>.md` 與 `.changelog/CHANGELOG-<code>.md`. 根目錄 `README.md` 同步簡體中文版本, 各語言 README 與更新日誌僅存放在對應目錄中. npm 套件包含全部生成的語言文件.",
+  "h2_changelog": "更新日誌",
+  "text_full_changelog": "完整更新日誌",
+  "text_plugin_link": "外掛",
+  "text_mcp_spec_link": "MCP 規範",
+  "p_intro": "面向 [AutoJs6 MCP Server 外掛]({{ plugin_url }}) 的 stdio 到 Streamable HTTP 橋接程式. 只能啟動 stdio 伺服器的 MCP 用戶端 (Claude Desktop, 舊版 Cursor 與 Cline, 以及其他沒有 HTTP 傳輸的用戶端) 啟動本程式, 它將每則 JSON-RPC 訊息透過 HTTP 轉送至手機並傳回結果.",
+  "p_pairing": "橋接程式不新增工具, 權限或自己的狀態. 外掛的令牌與手機端配對仍然生效, 手機仍會對每個新用戶端顯示允許提示.",
+  "h2_requirements": "需求",
+  "h2_install": "安裝",
+  "h2_usage": "用法",
+  "h2_client_config": "用戶端設定",
+  "h2_how_it_works": "運作方式",
+  "h2_compatibility": "相容性",
+  "h2_security": "安全性",
+  "h2_development": "開發",
+  "h2_license": "授權",
+  "h2_links": "連結",
+  "requirements": [
+    "Node.js 22 或更新版本 (0.1.0 接受 18; Node.js 18 與 20 已不再獲得更新).",
+    "在 AutoJs6 抽屜中啟用 MCP Server 外掛, 並從外掛設定頁複製令牌.",
+    "USB 連線需要 Android platform-tools (`adb`) 在 PATH 中, 或透過 `--adb` 指定."
+  ],
+  "p_install": "也可使用 `npx autojs6-mcp-bridge`, 但用戶端每次會話都會啟動橋接程式, 全域安裝可維持啟動速度.",
+  "usage_options": [
+    "手機端點 (預設 {{ default_url }})",
+    "為端點端口執行 \"adb -s <serial> forward\", 結束時移除",
+    "不帶 -s 執行 \"adb forward\" (單台裝置或模擬器)",
+    "adb 執行檔 (預設 PATH 中的 adb, 或 AUTOJS6_MCP_ADB)",
+    "向手機要求指定的 MCP 協定版本, 取代用戶端要求的版本",
+    "Bearer 令牌; 建議使用環境變量 AUTOJS6_MCP_TOKEN",
+    "顯示說明",
+    "顯示版本"
+  ],
+  "p_usage": "令牌優先從 `AUTOJS6_MCP_TOKEN` 讀取, 因此不會出現在處理程序清單中; `--token` 可供臨時使用, 但會輸出警告. `--serial` 與 `--forward` 要求 `--url` 為回環地址; 透過 Wi-Fi 連線時改用外掛設定頁列出的地址, 不要啟用轉送.",
+  "p_client_config": "外掛設定頁可為支援 HTTP 的用戶端複製設定. 僅支援 stdio 的用戶端改為指向本橋接程式.",
+  "text_serial_placeholder": "adb devices 中的序號",
+  "p_claude_code": "Claude Code (無法使用 HTTP 傳輸時的 stdio 備用方案)",
+  "p_other_clients": "其他 stdio 用戶端: 命令 `autojs6-mcp-bridge`, 參數同上, 並將 `AUTOJS6_MCP_TOKEN` 寫入設定的環境變量區塊. 透過 Wi-Fi 連線時將 `--serial <serial>` 換成 `--url http://<手機地址>:9637/mcp`.",
+  "how_it_works": [
+    "用戶端的 stdin / stdout 承載以換行分隔的 JSON-RPC (MCP stdio 傳輸); 兩端均使用官方 MCP SDK 的傳輸實作.",
+    "每則訊息以 `Authorization: Bearer <token>`, 手機傳回的 `Mcp-Session-Id` 及協商得到的 `MCP-Protocol-Version` POST 至手機. 回應無論是 JSON 或 SSE 都原樣寫回 stdout. 手機自身的錯誤 (例如新用戶端首次呼叫時的 `PAIRING_REQUIRED`) 原樣傳遞; 在手機上允許配對後讓用戶端重試即可.",
+    "`--protocol <date>` 改寫用戶端 `initialize` 要求中的 `protocolVersion`. 未指定時直接傳遞用戶端版本, 由手機照常協商.",
+    "指定 `--serial` 或 `--forward` 時, 橋接程式在首個要求前執行 `adb forward tcp:<port> tcp:<port>`, 並在用戶端關閉 stdin 或處理程序收到 SIGINT / SIGTERM 時執行 `adb forward --remove`. stdin 結束時仍在傳送中的要求最多再等 10 s, 因此 `echo '{...}' | autojs6-mcp-bridge` 這類單次呼叫也能取得回應.",
+    "剛建立的轉送在手機監聽器就緒前, 首個連線可能遭拒或重設; 橋接程式會將 `initialize` 最多重送 4 次 (間隔 500 ms) 再回報失敗. 之後的要求不會重送, 因為它們可能已在手機上生成效果.",
+    "手機監聽器每次重新啟動 (抽屜開關, 端口或網路變更, 外掛更新) 都會結束會話, 之後手機對舊會話 id 回覆 `404 Session not found`. 橋接程式會代用戶端開啟新會話: 重送用戶端的 `initialize` 與 `notifications/initialized`, 此交換不轉送給用戶端, 然後重送遭拒的訊息 (手機尚未執行它). 新會話使用相同用戶端名稱, 手機上的配對仍然有效; 由於手機可能已更新, 橋接程式還會向用戶端傳送 `notifications/tools/list_changed` (以及手機宣告的 prompts / resources 對應通知). 監聽器停止時仍在執行的要求會隨之遺失, 以用戶端自己的超時設定為準.",
+    "訊息無法送達時, 用戶端會收到附有可讀說明的 JSON-RPC 錯誤 (代碼 -32000), 避免一直等待:"
+  ],
+  "error_table_headers": [
+    "情況",
+    "訊息開頭"
+  ],
+  "error_situations": [
+    "令牌遭拒",
+    "手機未監聽或未轉送",
+    "Wi-Fi 下手機無法連線",
+    "Host 標頭不在允許清單",
+    "監聽器已重新啟動",
+    "會話已結束且無法開啟新會話",
+    "路徑錯誤",
+    "啟動時 adb 出錯"
+  ],
+  "p_exit_codes": "結束代碼: 正常關閉為 0, 非預期錯誤為 1, 參數無效為 2, `adb forward` 失敗為 3.",
+  "compatibility_table_headers": [
+    "橋接程式",
+    "外掛",
+    "橋接程式要求的 MCP 協定",
+    "Node.js",
+    "已驗證用戶端"
+  ],
+  "compatibility_rows": [
+    [
+      "AutoJs6 MCP Server 1.0.1 及以上",
+      "直接傳遞用戶端版本 (外掛協商 2024-11-05 至 2025-11-25); `--protocol` 可覆寫; 手機監聽器重新啟動後自動開啟新會話",
+      "22 或更新 (`engines`); CI 涵蓋 22 / 24 / 26, 以 24.15 測試",
+      "Claude Code 2.1.257 與 Claude Desktop 2.9939 (經 0.1.0 驗證); 監聽器重新啟動經 Sony XQ-AT72 與外掛 1.0.3 驗證 (外掛的 `tools/evidence/bridge_reopen.py`)"
+    ],
+    [
+      "AutoJs6 MCP Server 1.0.1 及以上 (發行前以 1.0.0 開發版驗證, 此後 MCP 傳輸與驗證未變)",
+      "直接傳遞用戶端版本 (外掛協商 2024-11-05 至 2025-11-25); `--protocol` 可覆寫",
+      "18 或更新 (`engines`); 以 24.15 測試",
+      "Claude Code 2.1.257 (stdio, `claude mcp add ... -- autojs6-mcp-bridge --serial <serial>`)"
+    ]
+  ],
+  "p_compatibility": "此表須與外掛 README 保持一致, 兩端都會列出.",
+  "security_points": [
+    "令牌授權透過外掛完全控制手機. 請放在用戶端設定的環境變量區塊中, 不要寫入 shell 歷程或處理程序參數; 若洩漏, 請在外掛設定頁更換.",
+    "橋接程式與手機之間使用明文 HTTP. USB 下流量只經過 adb forward; Wi-Fi 下請使用可信任的網路與外掛設定頁列出的地址.",
+    "診斷資訊只寫入 stderr, stdout 保留給協定. 令牌不會被記錄."
+  ],
+  "text_test_comment": "建構 dist/ 並執行 node --test",
+  "p_tests": "測試涵蓋參數解析, 使用模擬 runner 的 adb forward 生命週期, 錯誤對應, 以及針對本機模擬手機的訊息流程 (協定傳遞與改寫, 會話與協定標頭, 401 與連線遭拒的對應, 關閉時終止會話, 手機遺忘舊會話後開啟新會話, 以及重新開啟失敗). CI 在 Ubuntu 與 Windows 上以 Node.js 22, 24 與 26 執行這些測試 (`.github/workflows/ci.yml`)."
+}
