@@ -22,7 +22,7 @@ _2026/10/11_
 - `Note` Nécessite Node.js 22 ou ultérieur (`engines`); Node.js 18 et 20 sont en fin de vie. La CI exécute les tests avec Node.js 22, 24 et 26 sous Ubuntu et Windows
 - `Correctif` Une session oubliée par le téléphone (redémarrage de l'écoute après un changement du commutateur, du port, du réseau ou une mise à jour du plugin) est rouverte: le pont répète `initialize` et `notifications/initialized`, renvoie le message refusé et demande au client de rafraîchir sa liste d'outils. En 0.1.0, toutes les requêtes suivantes échouaient avec une erreur de chemin jusqu'au redémarrage du serveur par le client
 - `Correctif` Un `404` dû à une session terminée n'est plus décrit comme un chemin incorrect; si aucune nouvelle session ne peut être ouverte, l'erreur le précise et en indique la cause
-- `Amélioration` Génération automatique du README et du journal en dix langues à partir de modèles communs et de sources JSON, avec vérification sans écriture en CI et inclusion de tous les documents générés dans le paquet npm
+- `Amélioration` Génération automatique du README et du journal en dix langues à partir de modèles communs et de sources JSON, avec vérification sans écriture en CI. Ce travail a été fait après la publication de 0.1.1 et n'existe que dans le dépôt; le paquet 0.1.1 sur npm ne contient que les README anglais et chinois simplifié
 - `Dépendance` Mise à niveau de `@modelcontextprotocol/sdk` 1.30.0 -> 1.32.1
 
 ## v0.1.0

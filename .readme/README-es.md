@@ -139,7 +139,7 @@ python .python/generate_markdown.py --check
 python -m unittest discover -s .python/tests
 ```
 
-También están disponibles `npm run docs:generate`, `npm run docs:check` y `npm run docs:test`. CI comprueba los archivos de idiomas, claves y longitudes de listas, fechas y versiones, puntuación ASCII, marcadores sin resolver y archivos generados ausentes, obsoletos o huérfanos en Ubuntu y Windows. Cada idioma genera `.readme/README-<code>.md` y `.changelog/CHANGELOG-<code>.md`. El `README.md` raíz reproduce el chino simplificado; los README y registros traducidos se guardan solo en sus respectivos directorios. El paquete npm incluye todos los documentos generados.
+También están disponibles `npm run docs:generate`, `npm run docs:check` y `npm run docs:test`. CI comprueba los archivos de idiomas, claves y longitudes de listas, fechas y versiones, puntuación ASCII, marcadores sin resolver y archivos generados ausentes, obsoletos o huérfanos en Ubuntu y Windows. Cada idioma genera `.readme/README-<code>.md` y `.changelog/CHANGELOG-<code>.md`. El `README.md` raíz reproduce el chino simplificado; los README y registros traducidos se guardan solo en sus respectivos directorios. La lista `files` de `package.json` incluye todos los documentos generados; el paquete npm 0.1.1 publicado es anterior a este trabajo y solo contiene los README en inglés y chino simplificado.
 
 ## Registro de cambios
 
@@ -150,7 +150,7 @@ _2026/10/11_
 - `Aviso` Requiere Node.js 22 o posterior (`engines`); Node.js 18 y 20 han llegado al final de su vida útil. CI ejecuta las pruebas con Node.js 22, 24 y 26 en Ubuntu y Windows
 - `Corrección` Se vuelve a abrir una sesión que el teléfono ha olvidado (reinicio de la escucha tras cambiar el interruptor, puerto o red, o actualizar el plugin): el puente repite `initialize` y `notifications/initialized`, reenvía el mensaje rechazado e indica al cliente que actualice su lista de herramientas. En 0.1.0, las solicitudes posteriores devolvían un error de ruta hasta que el cliente reiniciaba el servidor
 - `Corrección` Un `404` causado por una sesión terminada ya no se describe como una ruta incorrecta; si no se puede abrir otra sesión, el error lo indica y explica el motivo
-- `Mejora` Generación automática del README y el registro en diez idiomas mediante plantillas compartidas y fuentes JSON, con validación sin escritura en CI y todos los documentos generados incluidos en el paquete npm
+- `Mejora` Generación automática del README y el registro en diez idiomas mediante plantillas compartidas y fuentes JSON, con validación sin escritura en CI. Este trabajo se hizo después de publicar 0.1.1 y solo existe en el repositorio; el paquete 0.1.1 de npm solo contiene los README en inglés y chino simplificado
 - `Dependencia` Actualización de `@modelcontextprotocol/sdk` 1.30.0 -> 1.32.1
 
 ### v0.1.0

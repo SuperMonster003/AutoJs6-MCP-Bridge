@@ -139,7 +139,7 @@ python .python/generate_markdown.py --check
 python -m unittest discover -s .python/tests
 ```
 
-The same commands are available as `npm run docs:generate`, `npm run docs:check`, and `npm run docs:test`. CI checks all language files, keys and list lengths, release dates and versions, ASCII punctuation, unresolved placeholders, and missing, stale or orphan generated files on Ubuntu and Windows. `.readme/README-<code>.md` and `.changelog/CHANGELOG-<code>.md` are generated for every language. Root `README.md` mirrors Simplified Chinese; localized README and changelog files live only in their respective directories. The npm package includes all generated language documents.
+The same commands are available as `npm run docs:generate`, `npm run docs:check`, and `npm run docs:test`. CI checks all language files, keys and list lengths, release dates and versions, ASCII punctuation, unresolved placeholders, and missing, stale or orphan generated files on Ubuntu and Windows. `.readme/README-<code>.md` and `.changelog/CHANGELOG-<code>.md` are generated for every language. Root `README.md` mirrors Simplified Chinese; localized README and changelog files live only in their respective directories. The `files` list in `package.json` includes all generated language documents; the published npm 0.1.1 package predates this and contains only the English and Simplified Chinese READMEs.
 
 ## Changelog
 
@@ -150,7 +150,7 @@ _2026/10/11_
 - `Hint` Requires Node.js 22 or newer (`engines`); Node.js 18 and 20 have reached their end of life. CI runs the tests on Node.js 22, 24 and 26 on Ubuntu and Windows
 - `Fix` A session the phone no longer knows (its listener restarted after the drawer switch, a port or network change or a plugin update) is opened again: the bridge repeats the client's `initialize` and `notifications/initialized`, sends the refused message again and tells the client to refresh its tool list. 0.1.0 answered every later request with an error that blamed the endpoint path until the client restarted the server
 - `Fix` A `404` caused by an ended session is no longer described as a wrong endpoint path; when no new session can be opened, the error says so and gives the reason
-- `Improvement` Automated README and changelog generation for ten languages from shared templates and JSON sources, with read-only validation in CI and all generated language documents included in the npm package
+- `Improvement` Automated README and changelog generation for ten languages from shared templates and JSON sources, with read-only validation in CI. This was done after 0.1.1 was published and exists only in the repository; the 0.1.1 package on npm contains only the English and Simplified Chinese READMEs
 - `Dependency` Upgrade `@modelcontextprotocol/sdk` 1.30.0 -> 1.32.1
 
 ### v0.1.0

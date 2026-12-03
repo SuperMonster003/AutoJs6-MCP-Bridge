@@ -139,7 +139,7 @@ python .python/generate_markdown.py --check
 python -m unittest discover -s .python/tests
 ```
 
-也可使用 `npm run docs:generate`, `npm run docs:check` 與 `npm run docs:test`. CI 在 Ubuntu 與 Windows 上檢查語言檔案集合, 欄位與清單長度, 發行日期與版本, ASCII 標點, 未替換預留位置, 以及缺少, 過期或多餘的生成檔案. 每種語言生成 `.readme/README-<code>.md` 與 `.changelog/CHANGELOG-<code>.md`. 根目錄 `README.md` 同步簡體中文版本, 各語言 README 與更新日誌僅存放在對應目錄中. npm 套件包含全部生成的語言文件.
+也可使用 `npm run docs:generate`, `npm run docs:check` 與 `npm run docs:test`. CI 在 Ubuntu 與 Windows 上檢查語言檔案集合, 欄位與清單長度, 發行日期與版本, ASCII 標點, 未替換預留位置, 以及缺少, 過期或多餘的生成檔案. 每種語言生成 `.readme/README-<code>.md` 與 `.changelog/CHANGELOG-<code>.md`. 根目錄 `README.md` 同步簡體中文版本, 各語言 README 與更新日誌僅存放在對應目錄中. `package.json` 的 `files` 已列入全部生成的語言文件; 已發佈的 npm 0.1.1 套件早於這項整理, 只含英文與簡體中文 README.
 
 ## 更新日誌
 
@@ -150,7 +150,7 @@ _2026/10/11_
 - `提示` 要求 Node.js 22 或更新版本 (`engines`); Node.js 18 與 20 已結束支援, CI 在 Ubuntu 與 Windows 上以 Node.js 22, 24 與 26 執行測試
 - `修復` 手機已遺忘的會話 (抽屜開關, 端口或網路變更, 外掛更新後監聽器重新啟動) 會重新開啟: 橋接程式重送用戶端的 `initialize` 與 `notifications/initialized`, 重送遭拒的訊息並通知用戶端重新整理工具清單. 0.1.0 會在用戶端重新啟動伺服器前對所有後續要求傳回錯誤, 將原因誤歸為端點路徑
 - `修復` 會話結束導致的 `404` 不再被描述為端點路徑錯誤; 無法開啟新會話時, 錯誤會說明情況及原因
-- `優化` 透過共用模板與 JSON 來源自動生成 10 種語言的 README 和更新日誌, 在 CI 中執行只讀驗證, npm 套件包含全部生成的語言文件
+- `優化` 透過共用模板與 JSON 來源自動生成 10 種語言的 README 和更新日誌, 在 CI 中執行只讀驗證. 這項整理在 0.1.1 發佈之後完成, 只見於倉庫; npm 上的 0.1.1 套件只含英文與簡體中文 README
 - `依賴` 升級 `@modelcontextprotocol/sdk` 1.30.0 -> 1.32.1
 
 ### v0.1.0

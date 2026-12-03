@@ -139,7 +139,7 @@ python .python/generate_markdown.py --check
 python -m unittest discover -s .python/tests
 ```
 
-`npm run docs:generate`, `npm run docs:check`, `npm run docs:test` でも実行できます. CI は Ubuntu と Windows で言語ファイルの集合, キーとリストの長さ, リリース日とバージョン, ASCII 句読点, 未置換のプレースホルダー, 生成ファイルの不足, 不一致, 余分なファイルを検証します. 各言語の出力は `.readme/README-<code>.md` と `.changelog/CHANGELOG-<code>.md` です. ルートの `README.md` は簡体字中国語版と同期します. 各言語の README と変更履歴はそれぞれのディレクトリにのみ保存します. npm パッケージには全言語の生成ドキュメントが含まれます.
+`npm run docs:generate`, `npm run docs:check`, `npm run docs:test` でも実行できます. CI は Ubuntu と Windows で言語ファイルの集合, キーとリストの長さ, リリース日とバージョン, ASCII 句読点, 未置換のプレースホルダー, 生成ファイルの不足, 不一致, 余分なファイルを検証します. 各言語の出力は `.readme/README-<code>.md` と `.changelog/CHANGELOG-<code>.md` です. ルートの `README.md` は簡体字中国語版と同期します. 各言語の README と変更履歴はそれぞれのディレクトリにのみ保存します. `package.json` の `files` には全言語の生成ドキュメントが含まれます. 公開済みの npm 0.1.1 パッケージはこの整備より前のもので, 英語と簡体字中国語の README だけを含みます.
 
 ## 変更履歴
 
@@ -150,7 +150,7 @@ _2026/10/11_
 - `ヒント` Node.js 22 以降が必要 (`engines`); Node.js 18 と 20 のサポートは終了. CI は Ubuntu と Windows の Node.js 22, 24, 26 でテストを実行
 - `修正` スマートフォンが失ったセッション (ドロワーのスイッチ, ポートやネットワーク変更, プラグイン更新によるリスナー再起動) を再作成. ブリッジは `initialize` と `notifications/initialized` を再送し, 拒否されたメッセージを再送してツール一覧の更新をクライアントへ通知. 0.1.0 ではクライアントがサーバーを再起動するまで, 以降のすべてのリクエストにパスを原因とする誤ったエラーを返していた
 - `修正` セッション終了による `404` をパスの誤りと表示しないよう変更. 新しいセッションを開けない場合は, その状況と理由をエラーに表示
-- `改善` 共通テンプレートと JSON 原稿から 10 言語の README と変更履歴を自動生成. CI で書き込みを行わず検証し, npm パッケージに全言語の生成ドキュメントを同梱
+- `改善` 共通テンプレートと JSON 原稿から 10 言語の README と変更履歴を自動生成. CI で書き込みを行わず検証. この整備は 0.1.1 の公開後に行ったもので, リポジトリにのみ含まれます. npm の 0.1.1 パッケージには英語と簡体字中国語の README だけが含まれます
 - `依存関係` `@modelcontextprotocol/sdk` を 1.30.0 -> 1.32.1 に更新
 
 ### v0.1.0

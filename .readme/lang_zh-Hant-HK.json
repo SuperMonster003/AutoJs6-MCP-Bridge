@@ -6,7 +6,7 @@
   "h3_documentation": "多語言文件",
   "p_documentation": "維護文件需要 Python 3.10 或更新版本, 無需安裝額外的 Python 套件. `.readme/` 與 `.changelog/` 中的 JSON 檔案是全部 10 種語言的唯一文案來源. 請修改這些來源檔案與共用模板後重新生成 Markdown, 不要手動編輯生成的檔案. `.readme/common.json` 集中維護共用連結與協定範例; `package.json` 提供套件名稱, 並用於驗證最新更新日誌的版本.",
   "p_documentation_commands": "生成文件, 執行只讀檢查, 並測試驗證器 (Windows 可用 `py` 取代 `python`)",
-  "p_documentation_check": "也可使用 `npm run docs:generate`, `npm run docs:check` 與 `npm run docs:test`. CI 在 Ubuntu 與 Windows 上檢查語言檔案集合, 欄位與清單長度, 發行日期與版本, ASCII 標點, 未替換預留位置, 以及缺少, 過期或多餘的生成檔案. 每種語言生成 `.readme/README-<code>.md` 與 `.changelog/CHANGELOG-<code>.md`. 根目錄 `README.md` 同步簡體中文版本, 各語言 README 與更新日誌僅存放在對應目錄中. npm 套件包含全部生成的語言文件.",
+  "p_documentation_check": "也可使用 `npm run docs:generate`, `npm run docs:check` 與 `npm run docs:test`. CI 在 Ubuntu 與 Windows 上檢查語言檔案集合, 欄位與清單長度, 發行日期與版本, ASCII 標點, 未替換預留位置, 以及缺少, 過期或多餘的生成檔案. 每種語言生成 `.readme/README-<code>.md` 與 `.changelog/CHANGELOG-<code>.md`. 根目錄 `README.md` 同步簡體中文版本, 各語言 README 與更新日誌僅存放在對應目錄中. `package.json` 的 `files` 已列入全部生成的語言文件; 已發佈的 npm 0.1.1 套件早於這項整理, 只含英文與簡體中文 README.",
   "h2_changelog": "更新日誌",
   "text_full_changelog": "完整更新日誌",
   "text_plugin_link": "外掛",

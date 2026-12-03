@@ -15,7 +15,7 @@
         "A `404` caused by an ended session is no longer described as a wrong endpoint path; when no new session can be opened, the error says so and gives the reason"
       ],
       "improvement": [
-        "Automated README and changelog generation for ten languages from shared templates and JSON sources, with read-only validation in CI and all generated language documents included in the npm package"
+        "Automated README and changelog generation for ten languages from shared templates and JSON sources, with read-only validation in CI. This was done after 0.1.1 was published and exists only in the repository; the 0.1.1 package on npm contains only the English and Simplified Chinese READMEs"
       ],
       "dependency": [
         "Upgrade `@modelcontextprotocol/sdk` 1.30.0 -> 1.32.1"

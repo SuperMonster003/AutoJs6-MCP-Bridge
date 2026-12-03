@@ -15,7 +15,7 @@
         "Un `404` dû à une session terminée n'est plus décrit comme un chemin incorrect; si aucune nouvelle session ne peut être ouverte, l'erreur le précise et en indique la cause"
       ],
       "improvement": [
-        "Génération automatique du README et du journal en dix langues à partir de modèles communs et de sources JSON, avec vérification sans écriture en CI et inclusion de tous les documents générés dans le paquet npm"
+        "Génération automatique du README et du journal en dix langues à partir de modèles communs et de sources JSON, avec vérification sans écriture en CI. Ce travail a été fait après la publication de 0.1.1 et n'existe que dans le dépôt; le paquet 0.1.1 sur npm ne contient que les README anglais et chinois simplifié"
       ],
       "dependency": [
         "Mise à niveau de `@modelcontextprotocol/sdk` 1.30.0 -> 1.32.1"

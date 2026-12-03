@@ -6,7 +6,7 @@
   "h3_documentation": "多言語ドキュメント",
   "p_documentation": "ドキュメントの保守には Python 3.10 以降が必要です. 追加の Python パッケージは不要です. `.readme/` と `.changelog/` の JSON ファイルが全 10 言語の唯一の原稿です. 原稿と共通テンプレートを編集してから Markdown を再生成してください. 生成ファイルは直接編集しません. `.readme/common.json` は共通リンクとプロトコルの例を管理します. `package.json` はパッケージ名と, 最新の変更履歴と照合するバージョンを提供します.",
   "p_documentation_commands": "ドキュメントの生成, 書き込みを行わない検証, 検証処理のテスト (Windows では `python` の代わりに `py` も使用可能)",
-  "p_documentation_check": "`npm run docs:generate`, `npm run docs:check`, `npm run docs:test` でも実行できます. CI は Ubuntu と Windows で言語ファイルの集合, キーとリストの長さ, リリース日とバージョン, ASCII 句読点, 未置換のプレースホルダー, 生成ファイルの不足, 不一致, 余分なファイルを検証します. 各言語の出力は `.readme/README-<code>.md` と `.changelog/CHANGELOG-<code>.md` です. ルートの `README.md` は簡体字中国語版と同期します. 各言語の README と変更履歴はそれぞれのディレクトリにのみ保存します. npm パッケージには全言語の生成ドキュメントが含まれます.",
+  "p_documentation_check": "`npm run docs:generate`, `npm run docs:check`, `npm run docs:test` でも実行できます. CI は Ubuntu と Windows で言語ファイルの集合, キーとリストの長さ, リリース日とバージョン, ASCII 句読点, 未置換のプレースホルダー, 生成ファイルの不足, 不一致, 余分なファイルを検証します. 各言語の出力は `.readme/README-<code>.md` と `.changelog/CHANGELOG-<code>.md` です. ルートの `README.md` は簡体字中国語版と同期します. 各言語の README と変更履歴はそれぞれのディレクトリにのみ保存します. `package.json` の `files` には全言語の生成ドキュメントが含まれます. 公開済みの npm 0.1.1 パッケージはこの整備より前のもので, 英語と簡体字中国語の README だけを含みます.",
   "h2_changelog": "変更履歴",
   "text_full_changelog": "すべての変更履歴",
   "text_plugin_link": "プラグイン",

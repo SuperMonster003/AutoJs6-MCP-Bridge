@@ -139,7 +139,7 @@ python .python/generate_markdown.py --check
 python -m unittest discover -s .python/tests
 ```
 
-`npm run docs:generate`, `npm run docs:check`, `npm run docs:test`로도 실행할 수 있습니다. CI는 Ubuntu와 Windows에서 언어 파일 구성, 키와 목록 길이, 출시 날짜와 버전, ASCII 문장 부호, 치환되지 않은 자리표시자, 누락되거나 오래되거나 불필요한 생성 파일을 검사합니다. 각 언어에 대해 `.readme/README-<code>.md`와 `.changelog/CHANGELOG-<code>.md`가 생성됩니다. 루트의 `README.md`는 중국어 간체 버전과 동기화됩니다. 언어별 README와 변경 기록은 각각의 디렉터리에만 저장됩니다. npm 패키지에는 모든 언어의 생성 문서가 포함됩니다.
+`npm run docs:generate`, `npm run docs:check`, `npm run docs:test`로도 실행할 수 있습니다. CI는 Ubuntu와 Windows에서 언어 파일 구성, 키와 목록 길이, 출시 날짜와 버전, ASCII 문장 부호, 치환되지 않은 자리표시자, 누락되거나 오래되거나 불필요한 생성 파일을 검사합니다. 각 언어에 대해 `.readme/README-<code>.md`와 `.changelog/CHANGELOG-<code>.md`가 생성됩니다. 루트의 `README.md`는 중국어 간체 버전과 동기화됩니다. 언어별 README와 변경 기록은 각각의 디렉터리에만 저장됩니다. `package.json`의 `files`에는 모든 언어의 생성 문서가 포함됩니다. 게시된 npm 0.1.1 패키지는 이 정비 이전의 것으로 영어와 중국어 간체 README만 포함합니다.
 
 ## 변경 기록
 
@@ -150,7 +150,7 @@ _2026/10/11_
 - `힌트` Node.js 22 이상 필요 (`engines`); Node.js 18과 20은 지원 종료. CI는 Ubuntu와 Windows에서 Node.js 22, 24, 26으로 테스트 실행
 - `수정` 휴대폰이 잊어버린 세션 (서랍 스위치, 포트 또는 네트워크 변경, 플러그인 업데이트 후 리스너 재시작)을 다시 열도록 변경. 브리지는 `initialize`와 `notifications/initialized`를 재전송하고 거부된 메시지를 다시 보내며 클라이언트에 도구 목록 갱신을 알림. 0.1.0에서는 클라이언트가 서버를 재시작할 때까지 모든 후속 요청에 경로를 원인으로 잘못 지목하는 오류를 반환했음
 - `수정` 세션 종료로 발생한 `404`를 잘못된 엔드포인트 경로로 설명하지 않도록 변경. 새 세션을 열 수 없으면 오류에 상황과 원인을 표시
-- `개선` 공통 템플릿과 JSON 원본에서 10개 언어의 README 및 변경 기록 자동 생성. CI에서 읽기 전용 검사 수행, npm 패키지에 모든 언어의 생성 문서 포함
+- `개선` 공통 템플릿과 JSON 원본에서 10개 언어의 README 및 변경 기록 자동 생성. CI에서 읽기 전용 검사 수행. 이 정비는 0.1.1 게시 후에 이루어져 저장소에만 있으며, npm의 0.1.1 패키지에는 영어와 중국어 간체 README만 포함됩니다
 - `의존성` `@modelcontextprotocol/sdk` 1.30.0 -> 1.32.1 업그레이드
 
 ### v0.1.0

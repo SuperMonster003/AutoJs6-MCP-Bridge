@@ -15,7 +15,7 @@
         "Un `404` causado por una sesión terminada ya no se describe como una ruta incorrecta; si no se puede abrir otra sesión, el error lo indica y explica el motivo"
       ],
       "improvement": [
-        "Generación automática del README y el registro en diez idiomas mediante plantillas compartidas y fuentes JSON, con validación sin escritura en CI y todos los documentos generados incluidos en el paquete npm"
+        "Generación automática del README y el registro en diez idiomas mediante plantillas compartidas y fuentes JSON, con validación sin escritura en CI. Este trabajo se hizo después de publicar 0.1.1 y solo existe en el repositorio; el paquete 0.1.1 de npm solo contiene los README en inglés y chino simplificado"
       ],
       "dependency": [
         "Actualización de `@modelcontextprotocol/sdk` 1.30.0 -> 1.32.1"
